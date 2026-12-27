@@ -1,0 +1,516 @@
+{
+ "meta": {
+  "name": "English",
+  "zero_is_one": false,
+  "ordinals": {
+   "1": "1st",
+   "2": "2nd",
+   "3": "3rd",
+   "other": "{n}th"
+  },
+  "voice": "en-US-AndrewMultilingualNeural",
+  "voices": [
+   [
+    "Andrew (US)",
+    "en-US-AndrewMultilingualNeural"
+   ],
+   [
+    "Brian (US)",
+    "en-US-BrianMultilingualNeural"
+   ],
+   [
+    "Ryan (UK)",
+    "en-GB-RyanNeural"
+   ],
+   [
+    "Ava (US)",
+    "en-US-AvaMultilingualNeural"
+   ]
+  ]
+ },
+ "text": {
+  "app.title": "alternative_OPS",
+  "brand.sub": "for NERF Laser Ops Pro",
+  "btn.start": "Start",
+  "btn.pause": "Pause",
+  "btn.resume": "Resume",
+  "btn.stop": "Stop",
+  "btn.confirm": "Confirm?",
+  "btn.scan": "Scan",
+  "btn.connect": "Connect",
+  "btn.unstick": "Unstick",
+  "tab.live": "Live",
+  "tab.stats": "Statistics",
+  "tab.players": "Players",
+  "tab.settings": "Settings",
+  "tab.journal": "Log",
+  "btn.sound_screen": "Sound & screen",
+  "menu.blasters": "Blasters",
+  "menu.voice_volume": "Voice and siren",
+  "menu.fullscreen": "Full screen",
+  "menu.exit_fullscreen": "Exit full screen",
+  "menu.tv_address": "TV: {address}",
+  "volume.muted": "muted",
+  "sound.off": "Commentator: off",
+  "sound.on": "Commentator: on",
+  "sound.blocked": "Sound blocked: {reason}",
+  "sound.enable": "Enable the commentator",
+  "zoom.on": "Player zoom: on",
+  "zoom.off": "Player zoom: off",
+  "zoom.pace": "Zoom pace: {pace}",
+  "pace.calm": "calm",
+  "pace.normal": "normal",
+  "pace.frequent": "frequent",
+  "oled.on": "OLED burn-in guard: on",
+  "oled.off": "OLED burn-in guard: off",
+  "live.paused": "Paused",
+  "live.press_resume": "press Resume",
+  "live.show_results": "Show the results again",
+  "live.best_agent": "★ best agent: {name} ★",
+  "live.scanning": "Looking for blasters... switch them on.",
+  "live.press_scan": "Press Scan.",
+  "live.server_lost": "The program is no longer responding.",
+  "col.player": "Player",
+  "col.kills": "Eliminations",
+  "col.deaths": "Deaths",
+  "col.given": "Hits landed",
+  "col.taken": "Hits taken",
+  "col.shots": "Shots",
+  "col.precision": "Accuracy",
+  "phase.idle": "standing by",
+  "phase.countdown": "get ready",
+  "phase.play": "mission in progress",
+  "phase.pause": "game paused",
+  "phase.resume": "resuming",
+  "phase.over": "mission over",
+  "phase.setup": "preparing",
+  "phase.closing": "debriefing, please wait",
+  "banner.goal": "Target reached: cease fire!",
+  "banner.end": "Game over: cease fire!",
+  "count.go": "GO!",
+  "team.0": "Red",
+  "team.1": "Blue",
+  "team.2": "Solo",
+  "team.ffa": "Free for all",
+  "board.team0": "Red team",
+  "board.team1": "Blue team",
+  "board.first_to": "First to",
+  "board.eliminations.one": "elimination",
+  "board.eliminations.other": "eliminations",
+  "result.win_red": "Red team wins",
+  "result.win_blue": "Blue team wins",
+  "result.win_player": "{name} wins",
+  "result.draw": "Draw",
+  "card.online": "online",
+  "card.lost": "signal lost",
+  "card.offline": "offline",
+  "card.eliminated": "DOWN",
+  "card.out": "OUT",
+  "card.hp": "HP",
+  "card.unlimited_lives": "UNLIMITED LIVES",
+  "card.ammo": "Ammo: {n}",
+  "card.reload": "RELOAD",
+  "card.specs": "Damage {damage} · Respawn {respawn} s · Magazine {mag} · Reload {reload}",
+  "card.kills": "elim.",
+  "card.hits": "hits",
+  "card.taken": "taken",
+  "card.shots": "shots",
+  "battery.percent": "Battery ≈ {pct}%",
+  "battery.raw": "Battery: {raw} (not calibrated)",
+  "battery.none": "Battery: -",
+  "signal.strong": "strong",
+  "signal.medium": "medium",
+  "signal.weak": "weak",
+  "signal.line": "Signal {level} ({rssi} dBm)",
+  "setup.blaster": "Blaster {address}",
+  "setup.name": "Name",
+  "setup.team": "Team / colour",
+  "setup.avatar": "Avatar (then takes the team colour)",
+  "setup.no_avatars": "Avatars not found (avatars.zip missing)",
+  "setup.batt_full": "Fresh batteries = 100%",
+  "setup.hp_start": "Starting HP (0 = factory value)",
+  "setup.lives": "Number of lives (0 = unlimited)",
+  "setup.damage": "Damage of their shots (0 = factory value)",
+  "setup.respawn": "Respawn time in s (0 = factory; add about 5 s)",
+  "setup.ammo": "Ammo per magazine (0 = factory value)",
+  "setup.reload": "Reload: setting 1 to 15, not seconds (0 = factory)",
+  "setup.copy_all": "Copy to everyone",
+  "player.default": "Player {n}",
+  "set.game": "Game",
+  "set.duration": "Duration (seconds)",
+  "set.pre_delay": "Countdown before start (seconds)",
+  "set.volume": "Blaster volume (0 to 31)",
+  "set.cd_max": "Respawn: maximum wait (seconds)",
+  "set.cd_inc": "Respawn: seconds added after each elimination",
+  "set.points_kill": "Team match: points per elimination",
+  "set.goal_points": "Team match: target score (0 = play until time runs out)",
+  "set.goal_kills": "Free for all: eliminations to reach (0 = play until time runs out)",
+  "set.siren_at": "Siren: starts with this many seconds left (0 = no siren)",
+  "set.siren": "Siren: sound",
+  "set.siren_length": "Siren: length",
+  "set.siren_loop": "loop until the end",
+  "set.siren_once": "only once",
+  "set.hear_siren": "Play the siren",
+  "set.cut_out": "Player with no lives left",
+  "set.cut_out.yes": "switch their blaster off",
+  "set.cut_out.no": "only show it",
+  "set.remote": "TV remote and phones",
+  "set.remote.no": "display only",
+  "set.remote.yes": "can start and stop",
+  "set.language_title": "Language and voice",
+  "set.language": "Language of the screens and voices",
+  "set.voice": "Commentator voice",
+  "set.voice_auto": "Creating missing voices",
+  "set.voice_auto.yes": "automatic",
+  "set.voice_auto.no": "only with the button",
+  "set.voice_create": "Create the voices now",
+  "set.voice_sample": "Play a sample",
+  "set.voice_note": "Voices are generated by AI (Microsoft neural voices, Internet required). Player names are sent to that service.",
+  "voice.ready": "Voices ready ({total} lines).",
+  "voice.missing": "{n} lines still to create.",
+  "voice.running": "Creating voices: {done} / {total}",
+  "voice.eta": "Time left: about {time}",
+  "voice.eta_wait": "Time left: estimating…",
+  "voice.error_network": "Could not create the voices: check the Internet connection (details in the Log).",
+  "voice.error_partial": "{n} lines could not be created. Try again with the button.",
+  "voice.unavailable": "Voice creation unavailable: install edge-tts and imageio-ffmpeg.",
+  "time.seconds": "{s} s",
+  "time.minutes": "{m} min {s} s",
+  "siren.classic": "Classic",
+  "siren.twotone": "Two-tone",
+  "siren.rising": "Rising alert",
+  "siren.airraid": "Air raid",
+  "siren.horn": "Alarm horn",
+  "siren.beeps": "Accelerating beeps",
+  "avatar.eclair": "Flash",
+  "avatar.comete": "Comet",
+  "avatar.tornade": "Tornado",
+  "avatar.pixel": "Pixel",
+  "avatar.capitaine": "Captain",
+  "avatar.panthere": "Panther",
+  "avatar.ninja": "Ninja",
+  "avatar.turbo": "Turbo",
+  "avatar.etoile": "Star",
+  "avatar.givre": "Frost",
+  "event.signal_lost": "Signal lost: {name}",
+  "event.signal_back": "Signal back: {name}",
+  "event.hit": "{shooter} hits {victim} (-{damage})",
+  "event.respawn": "{name} is back in the game",
+  "event.paused": "Game paused",
+  "event.resumed": "Game resumed",
+  "event.started": "Game started",
+  "event.stopped": "Game stopped",
+  "event.restarted": "{name} had not started: restarted",
+  "event.eliminated": "{name} is eliminated",
+  "event.eliminated_by": "{name} is eliminated by {killer}",
+  "event.no_lives": "{name} has no lives left",
+  "event.objective_red": "Objective: +{points} points for the red team",
+  "event.objective_blue": "Objective: +{points} points for the blue team",
+  "event.goal_reached": "Target reached: game over",
+  "event.last_side": "Only one side left: game over",
+  "event.voices_ready": "Voices ready",
+  "event.voices_failed": "Voices not created (Internet?): see Settings",
+  "msg.no_opponent": "Game not started: you need at least 2 connected players on different sides (switch on a 2nd blaster or change teams in Players).",
+  "msg.no_blaster": "No blaster found: switch them on and scan.",
+  "msg.launch_failed": "Launch failed: see the Log tab.",
+  "msg.started_without": "Game started WITHOUT: {names} (see the Log tab).",
+  "msg.error": "Error: {error}",
+  "end.close": "Close",
+  "end.kills": "{n} elim.",
+  "end.points": "{n} pts",
+  "end.precision": "accuracy",
+  "meter.shots": "shots",
+  "meter.given": "hits",
+  "meter.taken": "taken",
+  "meter.kills": "elim.",
+  "meter.deaths": "deaths",
+  "award.sharp": "Eagle eye",
+  "award.sharp.detail": "{n}% accuracy",
+  "award.scatter": "Sprays the scenery",
+  "award.scatter.detail": "{n}% accuracy",
+  "award.machine": "Elimination machine",
+  "award.machine.detail.one": "{n} elimination",
+  "award.machine.detail.other": "{n} eliminations",
+  "award.magnet": "Laser magnet",
+  "award.magnet.detail": "hit {n} times",
+  "award.elusive": "Untouchable",
+  "award.elusive.detail": "hit only {n} times",
+  "award.elusive.never": "never hit",
+  "award.trigger": "Trigger happy",
+  "award.trigger.detail.one": "{n} shot",
+  "award.trigger.detail.other": "{n} shots",
+  "award.miser": "Ammo miser",
+  "award.miser.detail.one": "only {n} shot",
+  "award.miser.detail.other": "only {n} shots",
+  "award.respawn": "Respawn regular",
+  "award.respawn.detail": "down {n} times",
+  "award.tourist": "Tourist",
+  "award.tourist.detail": "not a single shot",
+  "award.reliable": "Safe bet",
+  "award.reliable.detail": "solid all round",
+  "award.pacifist": "Pacifist",
+  "award.pacifist.detail": "no eliminations",
+  "zoom.why.streak": "{n} eliminations in a row!",
+  "zoom.why.kill": "Elimination!",
+  "zoom.why.out": "Out of the game!",
+  "zoom.why.last_life_alert": "Last life!",
+  "zoom.why.down": "Down!",
+  "zoom.why.last_life": "Last life",
+  "zoom.why.struggling": "In trouble",
+  "zoom.why.action": "In the thick of it",
+  "zoom.why.field": "On the field",
+  "state.out": "OUT",
+  "state.out.text": "No lives left",
+  "state.lost": "SIGNAL LOST",
+  "state.lost.text": "Come back towards the base",
+  "state.down": "DOWN",
+  "state.down.by": "Eliminated by {name}",
+  "state.down.text": "Eliminated",
+  "state.reload": "RELOAD!",
+  "state.reload.text": "Magazine empty",
+  "state.last_life": "LAST LIFE",
+  "state.last_life.text": "Get to cover",
+  "state.danger": "IN DANGER",
+  "state.danger.text": "Only {hp} HP left: take cover!",
+  "state.hit": "HIT",
+  "state.hit.text": "{hp} HP left",
+  "state.ready": "READY TO FIGHT",
+  "state.ready.text": "Full health",
+  "badge.low_ammo": "Magazine almost empty",
+  "badge.streak": "{n} streak",
+  "badge.leading": "In the lead",
+  "badge.low_battery": "Low battery",
+  "tile.health": "Health",
+  "tile.down": "Down",
+  "tile.survives.one": "Survives {n} more hit",
+  "tile.survives.other": "Survives {n} more hits",
+  "tile.hit_points": "Hit points",
+  "tile.lives": "Lives",
+  "tile.unlimited": "Unlimited · down {n} times",
+  "tile.lives_of.one": "{n} life out of {max}",
+  "tile.lives_of.other": "{n} lives out of {max}",
+  "tile.no_lives": "No lives left",
+  "tile.ammo": "Ammo",
+  "tile.reload": "Reload!",
+  "tile.in_magazine": "In the magazine",
+  "tile.kills": "Elims",
+  "tile.hits": "Hits",
+  "tile.received": "{n} taken",
+  "tile.precision": "Accuracy",
+  "tile.rank": "Rank",
+  "duel.last_shooter": "Last shooter",
+  "duel.last_target": "Last target",
+  "duel.nobody": "nobody",
+  "duel.points": "points",
+  "duel.still_in": "Still playing",
+  "console.page": "Page: {url}   (Ctrl+C to quit)",
+  "console.remote": "From the TV or a phone: {url}",
+  "console.demo": "Demo mode: 4 fake blasters.",
+  "console.port_busy": "Port {port} is already in use: the program is probably running already.",
+  "console.press_enter": "Press Enter to close.",
+  "card.slot": "P{n}"
+ },
+ "speech": {
+  "lines": {
+   "ready": [
+    "Everyone in position! The battle is about to begin!",
+    "strong"
+   ],
+   "go": [
+    "Go, go, go!",
+    "strong"
+   ],
+   "count-5": [
+    "Five!",
+    "lively"
+   ],
+   "count-4": [
+    "Four!",
+    "lively"
+   ],
+   "count-3": [
+    "Three!",
+    "lively"
+   ],
+   "count-2": [
+    "Two!",
+    "lively"
+   ],
+   "count-1": [
+    "One!",
+    "lively"
+   ],
+   "down-1": [
+    "is eliminated!",
+    "lively"
+   ],
+   "down-2": [
+    "falls in battle!",
+    "lively"
+   ],
+   "down-3": [
+    "is down!",
+    "lively"
+   ],
+   "kills-1": [
+    "takes down",
+    "lively"
+   ],
+   "kills-2": [
+    "knocks out",
+    "lively"
+   ],
+   "kills-3": [
+    "drops",
+    "lively"
+   ],
+   "back-1": [
+    "is back!",
+    "info"
+   ],
+   "back-2": [
+    "is back in the game!",
+    "info"
+   ],
+   "back-3": [
+    "returns to the fight!",
+    "info"
+   ],
+   "out-1": [
+    "is out of the game!",
+    "strong"
+   ],
+   "out-2": [
+    "has no lives left, it's over!",
+    "strong"
+   ],
+   "last-life": [
+    "is on their last life!",
+    "lively"
+   ],
+   "first-blood": [
+    "And that's first blood!",
+    "strong"
+   ],
+   "one-minute": [
+    "Heads up, one minute left!",
+    "lively"
+   ],
+   "thirty": [
+    "Thirty seconds left!",
+    "lively"
+   ],
+   "end": [
+    "It's over! Cease fire!",
+    "strong"
+   ],
+   "win-red": [
+    "The red team wins! What a match!",
+    "strong"
+   ],
+   "win-blue": [
+    "The blue team wins! What a match!",
+    "strong"
+   ],
+   "draw": [
+    "It's a draw! What a match!",
+    "strong"
+   ],
+   "win-of": [
+    "And the victory goes to",
+    "strong"
+   ],
+   "best": [
+    "Player of the match:",
+    "info"
+   ],
+   "sharpest": [
+    "The sharpest shooter:",
+    "info"
+   ],
+   "armed": [
+    "Mic is live, I'm ready!",
+    "lively"
+   ]
+  },
+  "player": "Player {n}!",
+  "numbers": [
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight"
+  ],
+  "per_name": {
+   "name": [
+    "{a}!",
+    "lively"
+   ],
+   "fall-1": [
+    "{a} is eliminated!",
+    "lively"
+   ],
+   "fall-2": [
+    "{a} falls in battle!",
+    "lively"
+   ],
+   "fall-3": [
+    "And {a} is down!",
+    "lively"
+   ],
+   "respawn-1": [
+    "{a} is back!",
+    "info"
+   ],
+   "respawn-2": [
+    "{a} is back in the game!",
+    "info"
+   ],
+   "respawn-3": [
+    "Here comes {a} again!",
+    "info"
+   ],
+   "life": [
+    "Watch out! {a} is on their last life!",
+    "lively"
+   ],
+   "gone-1": [
+    "{a} is out of the game!",
+    "strong"
+   ],
+   "gone-2": [
+    "It's all over for {a}!",
+    "strong"
+   ],
+   "winner": [
+    "And the victory goes to {a}! What a match!",
+    "strong"
+   ],
+   "mvp": [
+    "Player of the match: {a}!",
+    "strong"
+   ],
+   "sharp": [
+    "The sharpest shooter: {a}!",
+    "info"
+   ]
+  },
+  "duo": {
+   "1": [
+    "{a} takes down {b}!",
+    "lively"
+   ],
+   "2": [
+    "{a} knocks out {b}! What a move!",
+    "lively"
+   ],
+   "3": [
+    "And {a} drops {b}!",
+    "lively"
+   ]
+  }
+ }
+}

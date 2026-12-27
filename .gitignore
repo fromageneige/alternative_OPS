@@ -1,0 +1,8 @@
+.venv/
+build/
+dist/
+data/
+__pycache__/
+*.zip
+*.jsonl
+laserops_web_config.json

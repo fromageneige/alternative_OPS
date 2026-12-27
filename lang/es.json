@@ -1,0 +1,509 @@
+{
+ "meta": {
+  "name": "Español",
+  "zero_is_one": false,
+  "ordinals": {
+   "other": "{n}.º"
+  },
+  "voice": "es-ES-AlvaroNeural",
+  "voices": [
+   [
+    "Álvaro (España)",
+    "es-ES-AlvaroNeural"
+   ],
+   [
+    "Elvira (España)",
+    "es-ES-ElviraNeural"
+   ],
+   [
+    "Jorge (México)",
+    "es-MX-JorgeNeural"
+   ]
+  ]
+ },
+ "text": {
+  "app.title": "alternative_OPS",
+  "brand.sub": "para NERF Laser Ops Pro",
+  "btn.start": "Empezar",
+  "btn.pause": "Pausa",
+  "btn.resume": "Reanudar",
+  "btn.stop": "Detener",
+  "btn.confirm": "¿Confirmar?",
+  "btn.scan": "Buscar",
+  "btn.connect": "Conectar",
+  "btn.unstick": "Desbloquear",
+  "tab.live": "En directo",
+  "tab.stats": "Estadísticas",
+  "tab.players": "Jugadores",
+  "tab.settings": "Ajustes",
+  "tab.journal": "Registro",
+  "btn.sound_screen": "Sonido y pantalla",
+  "menu.blasters": "Blásters",
+  "menu.voice_volume": "Voz y sirena",
+  "menu.fullscreen": "Pantalla completa",
+  "menu.exit_fullscreen": "Salir de pantalla completa",
+  "menu.tv_address": "TV: {address}",
+  "volume.muted": "silencio",
+  "sound.off": "Comentarista: no",
+  "sound.on": "Comentarista: sí",
+  "sound.blocked": "Sonido bloqueado: {reason}",
+  "sound.enable": "Activar el comentarista",
+  "zoom.on": "Zoom de jugadores: sí",
+  "zoom.off": "Zoom de jugadores: no",
+  "zoom.pace": "Ritmo de zoom: {pace}",
+  "pace.calm": "tranquilo",
+  "pace.normal": "normal",
+  "pace.frequent": "frecuente",
+  "oled.on": "Protección OLED: sí",
+  "oled.off": "Protección OLED: no",
+  "live.paused": "Pausa",
+  "live.press_resume": "pulsa Reanudar",
+  "live.show_results": "Ver la clasificación",
+  "live.best_agent": "★ mejor agente: {name} ★",
+  "live.scanning": "Buscando blásters... enciéndelos.",
+  "live.press_scan": "Pulsa Buscar.",
+  "live.server_lost": "El programa ya no responde.",
+  "col.player": "Jugador",
+  "col.kills": "Eliminaciones",
+  "col.deaths": "Muertes",
+  "col.given": "Impactos dados",
+  "col.taken": "Impactos recibidos",
+  "col.shots": "Disparos",
+  "col.precision": "Precisión",
+  "phase.idle": "en espera",
+  "phase.countdown": "a punto de empezar",
+  "phase.play": "misión en curso",
+  "phase.pause": "partida en pausa",
+  "phase.resume": "reanudando",
+  "phase.over": "misión terminada",
+  "phase.setup": "preparando",
+  "phase.closing": "recuento, espera",
+  "banner.goal": "¡Objetivo alcanzado: alto el fuego!",
+  "banner.end": "Fin de la partida: ¡alto el fuego!",
+  "count.go": "¡YA!",
+  "team.0": "Rojo",
+  "team.1": "Azul",
+  "team.2": "Solo",
+  "team.ffa": "Todos contra todos",
+  "board.team0": "Equipo Rojo",
+  "board.team1": "Equipo Azul",
+  "board.first_to": "El primero en",
+  "board.eliminations.one": "eliminación",
+  "board.eliminations.other": "eliminaciones",
+  "result.win_red": "Gana el equipo rojo",
+  "result.win_blue": "Gana el equipo azul",
+  "result.win_player": "Gana {name}",
+  "result.draw": "Empate",
+  "card.online": "conectado",
+  "card.lost": "señal perdida",
+  "card.offline": "desconectado",
+  "card.eliminated": "ELIMINADO",
+  "card.out": "FUERA",
+  "card.hp": "PV",
+  "card.unlimited_lives": "VIDAS ILIMITADAS",
+  "card.ammo": "Munición: {n}",
+  "card.reload": "RECARGA",
+  "card.specs": "Daño {damage} · Reaparición {respawn} s · Cargador {mag} · Recarga {reload}",
+  "card.kills": "elimin.",
+  "card.hits": "impactos",
+  "card.taken": "recibidos",
+  "card.shots": "disparos",
+  "battery.percent": "Batería ≈ {pct} %",
+  "battery.raw": "Batería: {raw} (sin calibrar)",
+  "battery.none": "Batería: -",
+  "signal.strong": "fuerte",
+  "signal.medium": "media",
+  "signal.weak": "débil",
+  "signal.line": "Señal {level} ({rssi} dBm)",
+  "setup.blaster": "Bláster {address}",
+  "setup.name": "Nombre",
+  "setup.team": "Equipo / color",
+  "setup.avatar": "Avatar (luego toma el color del equipo)",
+  "setup.no_avatars": "No hay avatares (falta avatars.zip)",
+  "setup.batt_full": "Pilas nuevas = 100 %",
+  "setup.hp_start": "PV al empezar (0 = de fábrica)",
+  "setup.lives": "Número de vidas (0 = ilimitado)",
+  "setup.damage": "Daño de sus disparos (0 = de fábrica)",
+  "setup.respawn": "Reaparición en s (0 = de fábrica; suma unos 5 s)",
+  "setup.ammo": "Munición por cargador (0 = de fábrica)",
+  "setup.reload": "Recarga: ajuste de 1 a 15, no segundos (0 = de fábrica)",
+  "setup.copy_all": "Copiar a todos",
+  "player.default": "Jugador {n}",
+  "set.game": "Partida",
+  "set.duration": "Duración (segundos)",
+  "set.pre_delay": "Cuenta atrás antes de empezar (segundos)",
+  "set.volume": "Volumen de los blásters (0 a 31)",
+  "set.cd_max": "Reaparición: espera máxima (segundos)",
+  "set.cd_inc": "Reaparición: segundos añadidos por eliminación",
+  "set.points_kill": "Por equipos: puntos por eliminación",
+  "set.goal_points": "Por equipos: puntos objetivo (0 = hasta que acabe el tiempo)",
+  "set.goal_kills": "Todos contra todos: eliminaciones objetivo (0 = hasta que acabe el tiempo)",
+  "set.siren_at": "Sirena: suena cuando quedan (segundos, 0 = sin sirena)",
+  "set.siren": "Sirena: sonido",
+  "set.siren_length": "Sirena: duración",
+  "set.siren_loop": "en bucle hasta el final",
+  "set.siren_once": "una sola vez",
+  "set.hear_siren": "Escuchar la sirena",
+  "set.cut_out": "Jugador sin vidas",
+  "set.cut_out.yes": "apagar su bláster",
+  "set.cut_out.no": "solo mostrarlo",
+  "set.remote": "Mando de la TV y móviles",
+  "set.remote.no": "solo pantalla",
+  "set.remote.yes": "pueden empezar y detener",
+  "set.language_title": "Idioma y voz",
+  "set.language": "Idioma de la interfaz y las voces",
+  "set.voice": "Voz del comentarista",
+  "set.voice_auto": "Creación de voces que faltan",
+  "set.voice_auto.yes": "automática",
+  "set.voice_auto.no": "solo con el botón",
+  "set.voice_create": "Crear las voces ahora",
+  "set.voice_sample": "Escuchar un ejemplo",
+  "set.voice_note": "Las voces las genera una IA (voces neuronales de Microsoft, requiere Internet). Los nombres se envían a ese servicio.",
+  "voice.ready": "Voces listas ({total} frases).",
+  "voice.missing": "Faltan {n} frases por crear.",
+  "voice.running": "Creando voces: {done} / {total}",
+  "voice.eta": "Tiempo restante: unos {time}",
+  "voice.eta_wait": "Tiempo restante: calculando…",
+  "voice.error_network": "No se pudieron crear las voces: revisa la conexión a Internet (detalles en el Registro).",
+  "voice.error_partial": "No se pudieron crear {n} frases. Vuelve a intentarlo con el botón.",
+  "voice.unavailable": "Creación de voces no disponible: instala edge-tts e imageio-ffmpeg.",
+  "time.seconds": "{s} s",
+  "time.minutes": "{m} min {s} s",
+  "siren.classic": "Clásica",
+  "siren.twotone": "Dos tonos",
+  "siren.rising": "Alerta creciente",
+  "siren.airraid": "Antiaérea",
+  "siren.horn": "Bocina de alarma",
+  "siren.beeps": "Pitidos cada vez más rápidos",
+  "avatar.eclair": "Rayo",
+  "avatar.comete": "Cometa",
+  "avatar.tornade": "Tornado",
+  "avatar.pixel": "Píxel",
+  "avatar.capitaine": "Capitán",
+  "avatar.panthere": "Pantera",
+  "avatar.ninja": "Ninja",
+  "avatar.turbo": "Turbo",
+  "avatar.etoile": "Estrella",
+  "avatar.givre": "Escarcha",
+  "event.signal_lost": "Señal perdida: {name}",
+  "event.signal_back": "Señal recuperada: {name}",
+  "event.hit": "{shooter} alcanza a {victim} (-{damage})",
+  "event.respawn": "{name} vuelve al juego",
+  "event.paused": "Partida en pausa",
+  "event.resumed": "La partida continúa",
+  "event.started": "Partida iniciada",
+  "event.stopped": "Partida detenida",
+  "event.restarted": "{name} no había empezado: reiniciado",
+  "event.eliminated": "{name} ha sido eliminado",
+  "event.eliminated_by": "{killer} elimina a {name}",
+  "event.no_lives": "{name} se ha quedado sin vidas",
+  "event.objective_red": "Objetivo: +{points} puntos para el equipo rojo",
+  "event.objective_blue": "Objetivo: +{points} puntos para el equipo azul",
+  "event.goal_reached": "Objetivo alcanzado: fin de la partida",
+  "event.last_side": "Solo queda un bando: fin de la partida",
+  "event.voices_ready": "Voces listas",
+  "event.voices_failed": "Voces no creadas (¿Internet?): ver Ajustes",
+  "msg.no_opponent": "Partida no iniciada: hacen falta al menos 2 jugadores conectados en bandos distintos (enciende otro bláster o cambia de equipo en Jugadores).",
+  "msg.no_blaster": "No se detecta ningún bláster: enciéndelos y busca.",
+  "msg.launch_failed": "No se pudo empezar: mira la pestaña Registro.",
+  "msg.started_without": "Partida iniciada SIN: {names} (mira el Registro).",
+  "msg.error": "Error: {error}",
+  "end.close": "Cerrar",
+  "end.kills": "{n} elimin.",
+  "end.points": "{n} pts",
+  "end.precision": "precisión",
+  "meter.shots": "disparos",
+  "meter.given": "impactos",
+  "meter.taken": "recibidos",
+  "meter.kills": "elimin.",
+  "meter.deaths": "muertes",
+  "award.sharp": "Ojo de halcón",
+  "award.sharp.detail": "{n} % de precisión",
+  "award.scatter": "Riega el decorado",
+  "award.scatter.detail": "{n} % de precisión",
+  "award.machine": "Máquina de eliminar",
+  "award.machine.detail.one": "{n} eliminación",
+  "award.machine.detail.other": "{n} eliminaciones",
+  "award.magnet": "Imán de láseres",
+  "award.magnet.detail": "{n} veces alcanzado",
+  "award.elusive": "Escurridizo",
+  "award.elusive.detail": "alcanzado solo {n} veces",
+  "award.elusive.never": "nunca alcanzado",
+  "award.trigger": "Gatillo fácil",
+  "award.trigger.detail.one": "{n} disparo",
+  "award.trigger.detail.other": "{n} disparos",
+  "award.miser": "Tacaño de munición",
+  "award.miser.detail.one": "solo {n} disparo",
+  "award.miser.detail.other": "solo {n} disparos",
+  "award.respawn": "Abonado a reaparecer",
+  "award.respawn.detail": "en el suelo {n} veces",
+  "award.tourist": "Turista",
+  "award.tourist.detail": "ni un solo disparo",
+  "award.reliable": "Valor seguro",
+  "award.reliable.detail": "sólido en todo",
+  "award.pacifist": "Pacifista",
+  "award.pacifist.detail": "ninguna eliminación",
+  "zoom.why.streak": "¡{n} eliminaciones seguidas!",
+  "zoom.why.kill": "¡Eliminación!",
+  "zoom.why.out": "¡Fuera de juego!",
+  "zoom.why.last_life_alert": "¡Última vida!",
+  "zoom.why.down": "¡Eliminado!",
+  "zoom.why.last_life": "Última vida",
+  "zoom.why.struggling": "En apuros",
+  "zoom.why.action": "En plena acción",
+  "zoom.why.field": "En el campo",
+  "state.out": "FUERA",
+  "state.out.text": "Sin vidas",
+  "state.lost": "SIN SEÑAL",
+  "state.lost.text": "Vuelve cerca de la base",
+  "state.down": "EN EL SUELO",
+  "state.down.by": "Eliminado por {name}",
+  "state.down.text": "Eliminado",
+  "state.reload": "¡RECARGA!",
+  "state.reload.text": "Cargador vacío",
+  "state.last_life": "ÚLTIMA VIDA",
+  "state.last_life.text": "Ponte a cubierto",
+  "state.danger": "EN PELIGRO",
+  "state.danger.text": "Solo {hp} PV: ¡a cubierto!",
+  "state.hit": "ALCANZADO",
+  "state.hit.text": "Quedan {hp} PV",
+  "state.ready": "LISTO PARA LUCHAR",
+  "state.ready.text": "Salud al máximo",
+  "badge.low_ammo": "Cargador casi vacío",
+  "badge.streak": "Racha de {n}",
+  "badge.leading": "En cabeza",
+  "badge.low_battery": "Batería baja",
+  "tile.health": "Salud",
+  "tile.down": "En el suelo",
+  "tile.survives.one": "Aguanta {n} impacto más",
+  "tile.survives.other": "Aguanta {n} impactos más",
+  "tile.hit_points": "Puntos de vida",
+  "tile.lives": "Vidas",
+  "tile.unlimited": "Ilimitadas · caído {n} veces",
+  "tile.lives_of.one": "{n} vida de {max}",
+  "tile.lives_of.other": "{n} vidas de {max}",
+  "tile.no_lives": "Sin vidas",
+  "tile.ammo": "Munición",
+  "tile.reload": "¡Recarga!",
+  "tile.in_magazine": "En el cargador",
+  "tile.kills": "Elimin.",
+  "tile.hits": "Impactos",
+  "tile.received": "{n} recibidos",
+  "tile.precision": "Precisión",
+  "tile.rank": "Puesto",
+  "duel.last_shooter": "Último tirador",
+  "duel.last_target": "Último blanco",
+  "duel.nobody": "nadie",
+  "duel.points": "puntos",
+  "duel.still_in": "Siguen en juego",
+  "console.page": "Página: {url}   (Ctrl+C para salir)",
+  "console.remote": "Desde la TV o el móvil: {url}",
+  "console.demo": "Modo demostración: 4 blásters falsos.",
+  "console.port_busy": "El puerto {port} está ocupado: el programa probablemente ya está abierto.",
+  "console.press_enter": "Pulsa Intro para cerrar.",
+  "card.slot": "J{n}"
+ },
+ "speech": {
+  "lines": {
+   "ready": [
+    "¡Todos a sus puestos! ¡Va a empezar el combate!",
+    "strong"
+   ],
+   "go": [
+    "¡Adelante!",
+    "strong"
+   ],
+   "count-5": [
+    "¡Cinco!",
+    "lively"
+   ],
+   "count-4": [
+    "¡Cuatro!",
+    "lively"
+   ],
+   "count-3": [
+    "¡Tres!",
+    "lively"
+   ],
+   "count-2": [
+    "¡Dos!",
+    "lively"
+   ],
+   "count-1": [
+    "¡Uno!",
+    "lively"
+   ],
+   "down-1": [
+    "¡queda eliminado!",
+    "lively"
+   ],
+   "down-2": [
+    "¡cae en combate!",
+    "lively"
+   ],
+   "down-3": [
+    "¡está en el suelo!",
+    "lively"
+   ],
+   "kills-1": [
+    "elimina a",
+    "lively"
+   ],
+   "kills-2": [
+    "saca del juego a",
+    "lively"
+   ],
+   "kills-3": [
+    "tumba a",
+    "lively"
+   ],
+   "back-1": [
+    "¡ha vuelto!",
+    "info"
+   ],
+   "back-2": [
+    "¡vuelve a la partida!",
+    "info"
+   ],
+   "back-3": [
+    "¡regresa al combate!",
+    "info"
+   ],
+   "out-1": [
+    "¡queda fuera de juego!",
+    "strong"
+   ],
+   "out-2": [
+    "¡sin vidas, se acabó!",
+    "strong"
+   ],
+   "last-life": [
+    "¡se juega su última vida!",
+    "lively"
+   ],
+   "first-blood": [
+    "¡Y ahí está la primera eliminación!",
+    "strong"
+   ],
+   "one-minute": [
+    "¡Atención, último minuto!",
+    "lively"
+   ],
+   "thirty": [
+    "¡Quedan treinta segundos!",
+    "lively"
+   ],
+   "end": [
+    "¡Se acabó! ¡Alto el fuego!",
+    "strong"
+   ],
+   "win-red": [
+    "¡Victoria del equipo rojo! ¡Qué partidazo!",
+    "strong"
+   ],
+   "win-blue": [
+    "¡Victoria del equipo azul! ¡Qué partidazo!",
+    "strong"
+   ],
+   "draw": [
+    "¡Empate! ¡Qué partidazo!",
+    "strong"
+   ],
+   "win-of": [
+    "Y la victoria es para",
+    "strong"
+   ],
+   "best": [
+    "Mejor jugador del partido:",
+    "info"
+   ],
+   "sharpest": [
+    "El tirador más certero:",
+    "info"
+   ],
+   "armed": [
+    "¡Micrófono abierto, todo listo!",
+    "lively"
+   ]
+  },
+  "player": "¡Jugador {n}!",
+  "numbers": [
+   "uno",
+   "dos",
+   "tres",
+   "cuatro",
+   "cinco",
+   "seis",
+   "siete",
+   "ocho"
+  ],
+  "per_name": {
+   "name": [
+    "¡{a}!",
+    "lively"
+   ],
+   "fall-1": [
+    "¡{a} queda eliminado!",
+    "lively"
+   ],
+   "fall-2": [
+    "¡{a} cae en combate!",
+    "lively"
+   ],
+   "fall-3": [
+    "¡Y {a} está en el suelo!",
+    "lively"
+   ],
+   "respawn-1": [
+    "¡{a} ha vuelto!",
+    "info"
+   ],
+   "respawn-2": [
+    "¡{a} vuelve a la partida!",
+    "info"
+   ],
+   "respawn-3": [
+    "¡Aquí está otra vez {a}!",
+    "info"
+   ],
+   "life": [
+    "¡Cuidado! ¡{a} se juega su última vida!",
+    "lively"
+   ],
+   "gone-1": [
+    "¡{a} queda fuera de juego!",
+    "strong"
+   ],
+   "gone-2": [
+    "¡Se acabó para {a}!",
+    "strong"
+   ],
+   "winner": [
+    "¡Y la victoria es para {a}! ¡Qué partidazo!",
+    "strong"
+   ],
+   "mvp": [
+    "¡Mejor jugador del partido: {a}!",
+    "strong"
+   ],
+   "sharp": [
+    "El tirador más certero: ¡{a}!",
+    "info"
+   ]
+  },
+  "duo": {
+   "1": [
+    "¡{a} elimina a {b}!",
+    "lively"
+   ],
+   "2": [
+    "¡{a} saca del juego a {b}! ¡Qué jugada!",
+    "lively"
+   ],
+   "3": [
+    "¡Y {a} tumba a {b}!",
+    "lively"
+   ]
+  }
+ }
+}

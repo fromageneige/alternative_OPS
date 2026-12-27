@@ -1,0 +1,3 @@
+bleak>=0.22
+edge-tts>=7.0
+imageio-ffmpeg>=0.5

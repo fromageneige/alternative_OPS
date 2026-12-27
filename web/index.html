@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>alternative_OPS</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<div id="fx"><div class="bg" id="bg"></div></div>
+<header><div class="brand" id="brand"><span>alternative</span><b>_OPS</b><small data-i18n="brand.sub"></small></div>
+<div class="timer"><span id="clock">--:--</span><span id="phase"></span></div>
+<div class="actions"><div class="main"><button class="go" data-a="start" data-i18n="btn.start"></button><button id="pause" data-a="pause" disabled data-i18n="btn.pause"></button><button class="stop" data-a="stop" data-i18n="btn.stop"></button></div>
+<div class="tools"><button data-a="scan" data-i18n="btn.scan"></button><button data-a="connect" data-i18n="btn.connect"></button><button data-a="unstick" data-i18n="btn.unstick"></button></div></div></header>
+<nav><button data-t="live" class="on" data-i18n="tab.live"></button><button data-t="stats" data-i18n="tab.stats"></button>
+<button data-t="players" data-i18n="tab.players"></button><button data-t="opts" data-i18n="tab.settings"></button>
+<button data-t="journal" data-i18n="tab.journal"></button><button id="opt" data-i18n="btn.sound_screen"></button>
+<div id="menu" hidden>
+<div class="row ctl"><label data-i18n="menu.blasters"></label><button data-v="-1">&minus;</button><span id="vol"></span><button data-v="1">+</button></div>
+<div class="row"><label data-i18n="menu.voice_volume"></label><button id="vm">&minus;</button><span id="vv"></span><button id="vp">+</button></div>
+<button id="snd"></button><button id="cam"></button><button id="pace"></button><button id="oled"></button><button id="full" hidden data-i18n="menu.fullscreen"></button><span id="addr"></span></div></nav>
+<div id="msg"></div>
+<main>
+<section id="live"><div id="hold" hidden><span data-i18n="live.paused"></span><small data-i18n="live.press_resume"></small></div><div id="board" class="board" hidden></div><div id="mvp"></div><button id="again" hidden data-i18n="live.show_results"></button><div class="grid" id="cards"></div><div id="feed"></div></section>
+<section id="stats" hidden><table><thead><tr><th>#</th><th data-i18n="col.player"></th><th data-i18n="col.kills"></th><th data-i18n="col.deaths"></th>
+<th data-i18n="col.given"></th><th data-i18n="col.taken"></th><th data-i18n="col.shots"></th><th data-i18n="col.precision"></th></tr></thead><tbody id="rows"></tbody></table></section>
+<section id="players" hidden><div class="grid" id="setup"></div></section>
+<section id="opts" hidden><div class="settings">
+<div class="panel" style="--c:#19d3ff"><h3 data-i18n="set.language_title"></h3>
+<label><span data-i18n="set.language"></span><select data-o="lang" data-raw></select></label>
+<label><span data-i18n="set.voice"></span><select data-o="voice" data-raw></select></label>
+<label><span data-i18n="set.voice_auto"></span><select data-o="voice_auto"><option value="1" data-i18n="set.voice_auto.yes"></option><option value="" data-i18n="set.voice_auto.no"></option></select></label>
+<div class="voicebox"><div class="vbar"><i id="vfill"></i></div><p id="vstate"></p><p id="veta"></p>
+<div class="vbuttons"><button id="vmake" data-i18n="set.voice_create"></button><button id="vtry" data-i18n="set.voice_sample"></button></div>
+<p class="hint" data-i18n="set.voice_note"></p></div></div>
+<div class="panel" style="--c:#ff6a13"><h3 data-i18n="set.game"></h3>
+<label><span data-i18n="set.duration"></span><input type="number" data-o="duration"></label>
+<label><span data-i18n="set.pre_delay"></span><input type="number" data-o="pre_delay"></label>
+<label><span data-i18n="set.volume"></span><input type="number" data-o="volume"></label>
+<label><span data-i18n="set.cd_max"></span><input type="number" data-o="cd_max"></label>
+<label><span data-i18n="set.cd_inc"></span><input type="number" data-o="cd_inc"></label>
+<label><span data-i18n="set.points_kill"></span><input type="number" data-o="points_kill"></label>
+<label><span data-i18n="set.goal_points"></span><input type="number" data-o="goal_points"></label>
+<label><span data-i18n="set.goal_kills"></span><input type="number" data-o="goal_kills"></label>
+<label><span data-i18n="set.siren_at"></span><input type="number" data-o="siren_at"></label>
+<label><span data-i18n="set.siren"></span><select data-o="siren" data-raw></select></label>
+<label><span data-i18n="set.siren_length"></span><select data-o="siren_loop"><option value="1" data-i18n="set.siren_loop"></option><option value="" data-i18n="set.siren_once"></option></select></label>
+<button id="hear" data-i18n="set.hear_siren"></button>
+<label><span data-i18n="set.cut_out"></span><select data-o="cut_out"><option value="1" data-i18n="set.cut_out.yes"></option><option value="" data-i18n="set.cut_out.no"></option></select></label>
+<label><span data-i18n="set.remote"></span><select data-o="remote"><option value="" data-i18n="set.remote.no"></option><option value="1" data-i18n="set.remote.yes"></option></select></label>
+</div></div></section>
+<section id="journal" hidden><pre id="log" style="white-space:pre-wrap;font-size:13px"></pre></section>
+</main>
+<div id="count" hidden></div>
+<div id="end" hidden></div>
+<div id="focus" hidden><div class="stage"></div></div>
+<div id="ko" hidden></div>
+<script src="/i18n.js"></script>
+<script src="/common.js"></script>
+<script src="/results.js"></script>
+<script src="/sound.js"></script>
+<script src="/scenery.js"></script>
+<script src="/zoom.js"></script>
+<script src="/app.js"></script>
+</body></html>

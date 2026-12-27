@@ -1,0 +1,509 @@
+{
+ "meta": {
+  "name": "Deutsch",
+  "zero_is_one": false,
+  "ordinals": {
+   "other": "{n}."
+  },
+  "voice": "de-DE-FlorianMultilingualNeural",
+  "voices": [
+   [
+    "Florian",
+    "de-DE-FlorianMultilingualNeural"
+   ],
+   [
+    "Conrad",
+    "de-DE-ConradNeural"
+   ],
+   [
+    "Katja",
+    "de-DE-KatjaNeural"
+   ]
+  ]
+ },
+ "text": {
+  "app.title": "alternative_OPS",
+  "brand.sub": "für NERF Laser Ops Pro",
+  "btn.start": "Start",
+  "btn.pause": "Pause",
+  "btn.resume": "Weiter",
+  "btn.stop": "Stopp",
+  "btn.confirm": "Sicher?",
+  "btn.scan": "Suchen",
+  "btn.connect": "Verbinden",
+  "btn.unstick": "Entsperren",
+  "tab.live": "Live",
+  "tab.stats": "Statistik",
+  "tab.players": "Spieler",
+  "tab.settings": "Einstellungen",
+  "tab.journal": "Protokoll",
+  "btn.sound_screen": "Ton & Bild",
+  "menu.blasters": "Blaster",
+  "menu.voice_volume": "Stimme und Sirene",
+  "menu.fullscreen": "Vollbild",
+  "menu.exit_fullscreen": "Vollbild beenden",
+  "menu.tv_address": "TV: {address}",
+  "volume.muted": "stumm",
+  "sound.off": "Kommentator: aus",
+  "sound.on": "Kommentator: an",
+  "sound.blocked": "Ton blockiert: {reason}",
+  "sound.enable": "Kommentator einschalten",
+  "zoom.on": "Spieler-Zoom: an",
+  "zoom.off": "Spieler-Zoom: aus",
+  "zoom.pace": "Zoom-Tempo: {pace}",
+  "pace.calm": "ruhig",
+  "pace.normal": "normal",
+  "pace.frequent": "häufig",
+  "oled.on": "OLED-Schutz: an",
+  "oled.off": "OLED-Schutz: aus",
+  "live.paused": "Pause",
+  "live.press_resume": "auf Weiter drücken",
+  "live.show_results": "Ergebnis erneut zeigen",
+  "live.best_agent": "★ bester Agent: {name} ★",
+  "live.scanning": "Suche Blaster... schalte sie ein.",
+  "live.press_scan": "Auf Suchen klicken.",
+  "live.server_lost": "Das Programm antwortet nicht mehr.",
+  "col.player": "Spieler",
+  "col.kills": "Abschüsse",
+  "col.deaths": "Tode",
+  "col.given": "Treffer gelandet",
+  "col.taken": "Treffer kassiert",
+  "col.shots": "Schüsse",
+  "col.precision": "Genauigkeit",
+  "phase.idle": "bereit",
+  "phase.countdown": "gleich geht's los",
+  "phase.play": "Einsatz läuft",
+  "phase.pause": "Spiel pausiert",
+  "phase.resume": "geht gleich weiter",
+  "phase.over": "Einsatz beendet",
+  "phase.setup": "Vorbereitung",
+  "phase.closing": "Auswertung, bitte warten",
+  "banner.goal": "Ziel erreicht: Feuer einstellen!",
+  "banner.end": "Spielende: Feuer einstellen!",
+  "count.go": "LOS!",
+  "team.0": "Rot",
+  "team.1": "Blau",
+  "team.2": "Solo",
+  "team.ffa": "Jeder gegen jeden",
+  "board.team0": "Team Rot",
+  "board.team1": "Team Blau",
+  "board.first_to": "Wer zuerst",
+  "board.eliminations.one": "Abschuss",
+  "board.eliminations.other": "Abschüsse",
+  "result.win_red": "Team Rot gewinnt",
+  "result.win_blue": "Team Blau gewinnt",
+  "result.win_player": "{name} gewinnt",
+  "result.draw": "Unentschieden",
+  "card.online": "online",
+  "card.lost": "Signal weg",
+  "card.offline": "offline",
+  "card.eliminated": "RAUS",
+  "card.out": "AUSGESCHIEDEN",
+  "card.hp": "LP",
+  "card.unlimited_lives": "UNENDLICH LEBEN",
+  "card.ammo": "Munition: {n}",
+  "card.reload": "NACHLADEN",
+  "card.specs": "Schaden {damage} · Wiedereinstieg {respawn} s · Magazin {mag} · Nachladen {reload}",
+  "card.kills": "Abschüsse",
+  "card.hits": "Treffer",
+  "card.taken": "kassiert",
+  "card.shots": "Schüsse",
+  "battery.percent": "Akku ≈ {pct} %",
+  "battery.raw": "Akku: {raw} (nicht kalibriert)",
+  "battery.none": "Akku: -",
+  "signal.strong": "stark",
+  "signal.medium": "mittel",
+  "signal.weak": "schwach",
+  "signal.line": "Signal {level} ({rssi} dBm)",
+  "setup.blaster": "Blaster {address}",
+  "setup.name": "Name",
+  "setup.team": "Team / Farbe",
+  "setup.avatar": "Avatar (übernimmt dann die Teamfarbe)",
+  "setup.no_avatars": "Keine Avatare (avatars.zip fehlt)",
+  "setup.batt_full": "Neue Batterien = 100 %",
+  "setup.hp_start": "Start-LP (0 = Werkswert)",
+  "setup.lives": "Anzahl Leben (0 = unendlich)",
+  "setup.damage": "Schaden seiner Schüsse (0 = Werkswert)",
+  "setup.respawn": "Wiedereinstieg in s (0 = Werkswert; ca. 5 s mehr)",
+  "setup.ammo": "Munition pro Magazin (0 = Werkswert)",
+  "setup.reload": "Nachladen: Stufe 1 bis 15, keine Sekunden (0 = Werkswert)",
+  "setup.copy_all": "Auf alle übertragen",
+  "player.default": "Spieler {n}",
+  "set.game": "Spiel",
+  "set.duration": "Dauer (Sekunden)",
+  "set.pre_delay": "Countdown vor dem Start (Sekunden)",
+  "set.volume": "Blaster-Lautstärke (0 bis 31)",
+  "set.cd_max": "Wiedereinstieg: maximale Wartezeit (Sekunden)",
+  "set.cd_inc": "Wiedereinstieg: Sekunden mehr pro Abschuss",
+  "set.points_kill": "Teamspiel: Punkte pro Abschuss",
+  "set.goal_points": "Teamspiel: Zielpunktzahl (0 = bis die Zeit abläuft)",
+  "set.goal_kills": "Jeder gegen jeden: Ziel-Abschüsse (0 = bis die Zeit abläuft)",
+  "set.siren_at": "Sirene: ab so vielen Restsekunden (0 = keine Sirene)",
+  "set.siren": "Sirene: Klang",
+  "set.siren_length": "Sirene: Dauer",
+  "set.siren_loop": "bis zum Ende wiederholen",
+  "set.siren_once": "nur einmal",
+  "set.hear_siren": "Sirene anhören",
+  "set.cut_out": "Spieler ohne Leben",
+  "set.cut_out.yes": "Blaster abschalten",
+  "set.cut_out.no": "nur anzeigen",
+  "set.remote": "TV-Fernbedienung und Handys",
+  "set.remote.no": "nur Anzeige",
+  "set.remote.yes": "dürfen starten und stoppen",
+  "set.language_title": "Sprache und Stimme",
+  "set.language": "Sprache für Oberfläche und Stimme",
+  "set.voice": "Stimme des Kommentators",
+  "set.voice_auto": "Fehlende Stimmen erzeugen",
+  "set.voice_auto.yes": "automatisch",
+  "set.voice_auto.no": "nur per Knopf",
+  "set.voice_create": "Stimmen jetzt erzeugen",
+  "set.voice_sample": "Beispiel anhören",
+  "set.voice_note": "Die Stimmen erzeugt eine KI (neuronale Stimmen von Microsoft, Internet nötig). Die Spielernamen werden an diesen Dienst gesendet.",
+  "voice.ready": "Stimmen fertig ({total} Ansagen).",
+  "voice.missing": "{n} Ansagen fehlen noch.",
+  "voice.running": "Stimmen werden erzeugt: {done} / {total}",
+  "voice.eta": "Restzeit: etwa {time}",
+  "voice.eta_wait": "Restzeit: wird berechnet…",
+  "voice.error_network": "Stimmen nicht erzeugt: Internetverbindung prüfen (Details im Protokoll).",
+  "voice.error_partial": "{n} Ansagen konnten nicht erzeugt werden. Per Knopf erneut versuchen.",
+  "voice.unavailable": "Spracherzeugung nicht verfügbar: edge-tts und imageio-ffmpeg installieren.",
+  "time.seconds": "{s} s",
+  "time.minutes": "{m} Min. {s} s",
+  "siren.classic": "Klassisch",
+  "siren.twotone": "Zweiklang",
+  "siren.rising": "Steigender Alarm",
+  "siren.airraid": "Fliegeralarm",
+  "siren.horn": "Alarmhupe",
+  "siren.beeps": "Schneller werdende Pieptöne",
+  "avatar.eclair": "Blitz",
+  "avatar.comete": "Komet",
+  "avatar.tornade": "Tornado",
+  "avatar.pixel": "Pixel",
+  "avatar.capitaine": "Kapitän",
+  "avatar.panthere": "Panther",
+  "avatar.ninja": "Ninja",
+  "avatar.turbo": "Turbo",
+  "avatar.etoile": "Stern",
+  "avatar.givre": "Frost",
+  "event.signal_lost": "Signal verloren: {name}",
+  "event.signal_back": "Signal wieder da: {name}",
+  "event.hit": "{shooter} trifft {victim} (-{damage})",
+  "event.respawn": "{name} ist wieder im Spiel",
+  "event.paused": "Spiel pausiert",
+  "event.resumed": "Spiel geht weiter",
+  "event.started": "Spiel gestartet",
+  "event.stopped": "Spiel abgebrochen",
+  "event.restarted": "{name} war nicht gestartet: neu gestartet",
+  "event.eliminated": "{name} ist ausgeschaltet",
+  "event.eliminated_by": "{name} wurde von {killer} ausgeschaltet",
+  "event.no_lives": "{name} hat keine Leben mehr",
+  "event.objective_red": "Zielpunkt: +{points} Punkte für Team Rot",
+  "event.objective_blue": "Zielpunkt: +{points} Punkte für Team Blau",
+  "event.goal_reached": "Ziel erreicht: Spielende",
+  "event.last_side": "Nur noch eine Seite übrig: Spielende",
+  "event.voices_ready": "Stimmen fertig",
+  "event.voices_failed": "Stimmen nicht erzeugt (Internet?): siehe Einstellungen",
+  "msg.no_opponent": "Spiel nicht gestartet: Es braucht mindestens 2 verbundene Spieler auf verschiedenen Seiten (2. Blaster einschalten oder unter Spieler das Team ändern).",
+  "msg.no_blaster": "Kein Blaster gefunden: einschalten und suchen.",
+  "msg.launch_failed": "Start fehlgeschlagen: siehe Protokoll.",
+  "msg.started_without": "Spiel OHNE {names} gestartet (siehe Protokoll).",
+  "msg.error": "Fehler: {error}",
+  "end.close": "Schließen",
+  "end.kills": "{n} Absch.",
+  "end.points": "{n} Pkt.",
+  "end.precision": "Quote",
+  "meter.shots": "Schüsse",
+  "meter.given": "Treffer",
+  "meter.taken": "kassiert",
+  "meter.kills": "Absch.",
+  "meter.deaths": "Tode",
+  "award.sharp": "Adlerauge",
+  "award.sharp.detail": "{n} % Trefferquote",
+  "award.scatter": "Gießkanne",
+  "award.scatter.detail": "{n} % Trefferquote",
+  "award.machine": "Abschussmaschine",
+  "award.machine.detail.one": "{n} Abschuss",
+  "award.machine.detail.other": "{n} Abschüsse",
+  "award.magnet": "Lasermagnet",
+  "award.magnet.detail": "{n}-mal getroffen",
+  "award.elusive": "Ungreifbar",
+  "award.elusive.detail": "nur {n}-mal getroffen",
+  "award.elusive.never": "nie getroffen",
+  "award.trigger": "Dauerfeuer",
+  "award.trigger.detail.one": "{n} Schuss",
+  "award.trigger.detail.other": "{n} Schüsse",
+  "award.miser": "Munitionsgeizhals",
+  "award.miser.detail.one": "nur {n} Schuss",
+  "award.miser.detail.other": "nur {n} Schüsse",
+  "award.respawn": "Stammgast am Spawn",
+  "award.respawn.detail": "{n}-mal am Boden",
+  "award.tourist": "Tourist",
+  "award.tourist.detail": "kein einziger Schuss",
+  "award.reliable": "Sichere Bank",
+  "award.reliable.detail": "überall solide",
+  "award.pacifist": "Pazifist",
+  "award.pacifist.detail": "kein Abschuss",
+  "zoom.why.streak": "{n} Abschüsse in Folge!",
+  "zoom.why.kill": "Abschuss!",
+  "zoom.why.out": "Ausgeschieden!",
+  "zoom.why.last_life_alert": "Letztes Leben!",
+  "zoom.why.down": "Ausgeschaltet!",
+  "zoom.why.last_life": "Letztes Leben",
+  "zoom.why.struggling": "In Bedrängnis",
+  "zoom.why.action": "Mitten im Gefecht",
+  "zoom.why.field": "Im Feld",
+  "state.out": "RAUS",
+  "state.out.text": "Keine Leben mehr",
+  "state.lost": "SIGNAL WEG",
+  "state.lost.text": "Komm näher zur Station",
+  "state.down": "AM BODEN",
+  "state.down.by": "Ausgeschaltet von {name}",
+  "state.down.text": "Ausgeschaltet",
+  "state.reload": "NACHLADEN!",
+  "state.reload.text": "Magazin leer",
+  "state.last_life": "LETZTES LEBEN",
+  "state.last_life.text": "Geh in Deckung",
+  "state.danger": "IN GEFAHR",
+  "state.danger.text": "Nur noch {hp} LP: in Deckung!",
+  "state.hit": "GETROFFEN",
+  "state.hit.text": "Noch {hp} LP",
+  "state.ready": "KAMPFBEREIT",
+  "state.ready.text": "Volle Gesundheit",
+  "badge.low_ammo": "Magazin fast leer",
+  "badge.streak": "{n}er-Serie",
+  "badge.leading": "In Führung",
+  "badge.low_battery": "Akku schwach",
+  "tile.health": "Gesundheit",
+  "tile.down": "Am Boden",
+  "tile.survives.one": "Hält noch {n} Treffer aus",
+  "tile.survives.other": "Hält noch {n} Treffer aus",
+  "tile.hit_points": "Lebenspunkte",
+  "tile.lives": "Leben",
+  "tile.unlimited": "Unendlich · {n}-mal gefallen",
+  "tile.lives_of.one": "{n} Leben von {max}",
+  "tile.lives_of.other": "{n} Leben von {max}",
+  "tile.no_lives": "Keine Leben mehr",
+  "tile.ammo": "Munition",
+  "tile.reload": "Nachladen!",
+  "tile.in_magazine": "Im Magazin",
+  "tile.kills": "Abschüsse",
+  "tile.hits": "Treffer",
+  "tile.received": "{n} kassiert",
+  "tile.precision": "Quote",
+  "tile.rank": "Rang",
+  "duel.last_shooter": "Letzter Schütze",
+  "duel.last_target": "Letztes Ziel",
+  "duel.nobody": "niemand",
+  "duel.points": "Punkte",
+  "duel.still_in": "Noch im Spiel",
+  "console.page": "Seite: {url}   (Strg+C zum Beenden)",
+  "console.remote": "Von TV oder Handy: {url}",
+  "console.demo": "Demomodus: 4 simulierte Blaster.",
+  "console.port_busy": "Port {port} ist belegt: Das Programm läuft wohl schon.",
+  "console.press_enter": "Zum Schließen Enter drücken.",
+  "card.slot": "S{n}"
+ },
+ "speech": {
+  "lines": {
+   "ready": [
+    "Alle auf Position! Gleich beginnt das Gefecht!",
+    "strong"
+   ],
+   "go": [
+    "Los geht's!",
+    "strong"
+   ],
+   "count-5": [
+    "Fünf!",
+    "lively"
+   ],
+   "count-4": [
+    "Vier!",
+    "lively"
+   ],
+   "count-3": [
+    "Drei!",
+    "lively"
+   ],
+   "count-2": [
+    "Zwei!",
+    "lively"
+   ],
+   "count-1": [
+    "Eins!",
+    "lively"
+   ],
+   "down-1": [
+    "ist ausgeschaltet!",
+    "lively"
+   ],
+   "down-2": [
+    "fällt im Gefecht!",
+    "lively"
+   ],
+   "down-3": [
+    "geht zu Boden!",
+    "lively"
+   ],
+   "kills-1": [
+    "erledigt",
+    "lively"
+   ],
+   "kills-2": [
+    "schaltet aus",
+    "lively"
+   ],
+   "kills-3": [
+    "schickt zu Boden",
+    "lively"
+   ],
+   "back-1": [
+    "ist zurück!",
+    "info"
+   ],
+   "back-2": [
+    "ist wieder im Spiel!",
+    "info"
+   ],
+   "back-3": [
+    "stürzt sich wieder ins Gefecht!",
+    "info"
+   ],
+   "out-1": [
+    "ist raus aus dem Spiel!",
+    "strong"
+   ],
+   "out-2": [
+    "hat keine Leben mehr, das war's!",
+    "strong"
+   ],
+   "last-life": [
+    "spielt um das letzte Leben!",
+    "lively"
+   ],
+   "first-blood": [
+    "Und das ist der erste Abschuss des Spiels!",
+    "strong"
+   ],
+   "one-minute": [
+    "Achtung, noch eine Minute!",
+    "lively"
+   ],
+   "thirty": [
+    "Noch dreißig Sekunden!",
+    "lively"
+   ],
+   "end": [
+    "Schluss! Feuer einstellen!",
+    "strong"
+   ],
+   "win-red": [
+    "Team Rot gewinnt! Was für ein Spiel!",
+    "strong"
+   ],
+   "win-blue": [
+    "Team Blau gewinnt! Was für ein Spiel!",
+    "strong"
+   ],
+   "draw": [
+    "Unentschieden! Was für ein Spiel!",
+    "strong"
+   ],
+   "win-of": [
+    "Und der Sieg geht an",
+    "strong"
+   ],
+   "best": [
+    "Spieler des Spiels:",
+    "info"
+   ],
+   "sharpest": [
+    "Der treffsicherste Schütze:",
+    "info"
+   ],
+   "armed": [
+    "Mikro ist an, ich bin bereit!",
+    "lively"
+   ]
+  },
+  "player": "Spieler {n}!",
+  "numbers": [
+   "eins",
+   "zwei",
+   "drei",
+   "vier",
+   "fünf",
+   "sechs",
+   "sieben",
+   "acht"
+  ],
+  "per_name": {
+   "name": [
+    "{a}!",
+    "lively"
+   ],
+   "fall-1": [
+    "{a} ist ausgeschaltet!",
+    "lively"
+   ],
+   "fall-2": [
+    "{a} fällt im Gefecht!",
+    "lively"
+   ],
+   "fall-3": [
+    "Und {a} geht zu Boden!",
+    "lively"
+   ],
+   "respawn-1": [
+    "{a} ist zurück!",
+    "info"
+   ],
+   "respawn-2": [
+    "{a} ist wieder im Spiel!",
+    "info"
+   ],
+   "respawn-3": [
+    "Da ist {a} wieder!",
+    "info"
+   ],
+   "life": [
+    "Achtung! {a} spielt um das letzte Leben!",
+    "lively"
+   ],
+   "gone-1": [
+    "{a} ist raus!",
+    "strong"
+   ],
+   "gone-2": [
+    "Das war's für {a}!",
+    "strong"
+   ],
+   "winner": [
+    "Und der Sieg geht an {a}! Was für ein Spiel!",
+    "strong"
+   ],
+   "mvp": [
+    "Spieler des Spiels: {a}!",
+    "strong"
+   ],
+   "sharp": [
+    "Der treffsicherste Schütze: {a}!",
+    "info"
+   ]
+  },
+  "duo": {
+   "1": [
+    "{a} erledigt {b}!",
+    "lively"
+   ],
+   "2": [
+    "{a} schaltet {b} aus! Was für eine Aktion!",
+    "lively"
+   ],
+   "3": [
+    "Und {a} schickt {b} zu Boden!",
+    "lively"
+   ]
+  }
+ }
+}

@@ -1,0 +1,58 @@
+name: Compilation Windows
+
+# A la main (onglet Actions), ou automatiquement quand on pousse une etiquette v...
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Installer les dependances
+        run: python -m pip install -r requirements-build.txt
+
+      - name: Verifier les langues
+        run: python tools/check_lang.py
+
+      - name: Compiler
+        run: python -m PyInstaller alternative_OPS.spec --noconfirm
+
+      - name: Essai de demarrage (demonstration)
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/alternative_OPS/alternative_OPS.exe -PassThru -ArgumentList '--sim','--local','--no-browser','--port','8765'
+          Start-Sleep -Seconds 15
+          try { Invoke-WebRequest http://127.0.0.1:8765/state -UseBasicParsing | Out-Null }
+          finally { Stop-Process -Id $p.Id -Force; Start-Sleep -Seconds 2 }
+
+      - name: Preparer le zip
+        shell: pwsh
+        run: |
+          $out = 'dist/alternative_OPS'
+          Remove-Item -Recurse -Force "$out/data" -ErrorAction SilentlyContinue
+          Set-Content "$out/Simulation.bat" -Encoding ascii -Value '@echo off', 'cd /d "%~dp0"', 'alternative_OPS.exe --sim'
+          Copy-Item LICENSE, THIRD_PARTY.md $out
+          Compress-Archive -Path $out -DestinationPath alternative_OPS-windows.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: alternative_OPS-windows
+          path: dist/alternative_OPS
+
+      - name: Publier la release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME alternative_OPS-windows.zip --title "alternative_OPS $env:GITHUB_REF_NAME" --generate-notes
