@@ -1,100 +1,90 @@
 # alternative_OPS
 
-**Une alternative pour les blasters NERF Laser Ops Pro, dont l'application officielle est abandonnée.**
+**English** | [Français](README.fr.md)
 
-Un PC connecte les blasters en Bluetooth, arbitre la partie et affiche les scores en direct sur
-l'ordinateur, la TV et les téléphones, avec un commentateur de combat.
+**An alternative for NERF Laser Ops Pro blasters, whose official app is no longer maintained.**
 
-![Partie en cours par équipes](docs/images/direct.jpg)
+A PC connects the blasters over Bluetooth, referees the match and shows live scores on the
+computer, the TV and phones, with a combat announcer.
 
-> Projet personnel et non officiel, sans lien avec Hasbro. NERF et Laser Ops Pro sont des marques
-> de leurs propriétaires.
+![Team match in progress](docs/images/direct.jpg)
 
-## Ce que ça fait
+> Unofficial personal project, not affiliated with Hasbro. NERF and Laser Ops Pro are trademarks
+> of their owners.
 
-- **Parties** en chacun pour soi ou par équipes, au temps ou au score.
-- **Réglages par joueur** : PV, vies, dégâts, réapparition, chargeur.
-- **Écran de suivi** : PV, vies, munitions, éliminations, précision, batterie et signal.
-- **Zooms automatiques** sur un joueur quand il se passe quelque chose.
-- **Écran de victoire** avec le classement, les statistiques et des badges.
-- **Commentateur** avec des voix créées par IA, prénoms compris.
-- **5 langues** pour l'interface et les voix : français, anglais, espagnol, allemand, italien.
-- **TV et téléphones** sur le même Wi-Fi, sans rien installer.
-- **Mode démonstration** avec 4 faux joueurs, sans blaster.
+## Features
 
-| Zoom sur un joueur | Fin de partie |
+- **Matches** free for all or in teams, against the clock or to a target score.
+- **Per-player settings**: health, lives, damage, respawn, magazine.
+- **Live screen**: health, lives, ammo, eliminations, accuracy, battery and signal.
+- **Automatic close-ups** on a player when something happens.
+- **Victory screen** with ranking, statistics and badges.
+- **Announcer** with AI-generated voices, player names included.
+- **5 languages** for the screens and voices: English, French, Spanish, German, Italian.
+- **TV and phones** on the same Wi-Fi, nothing to install.
+- **Demo mode** with 4 fake players, no blaster needed.
+
+| Player close-up | End of match |
 |---|---|
-| ![Zoom sur un joueur](docs/images/zoom.jpg) | ![Écran de victoire](docs/images/victoire.jpg) |
+| ![Player close-up](docs/images/zoom.jpg) | ![Victory screen](docs/images/victoire.jpg) |
 
-![Réglages : langue, voix et temps restant](docs/images/reglages.jpg)
+![Settings: language, voice and time left](docs/images/reglages.jpg)
 
-## Ce qu'il faut
+## Requirements
 
-- Un PC sous Windows 10 ou 11 avec Bluetooth basse consommation (BLE).
-- Un ou plusieurs blasters NERF Laser Ops Pro (inutile pour la démonstration).
-- Internet pour l'installation et pour créer les voix.
+- A Windows 10 or 11 PC with Bluetooth Low Energy (BLE).
+- One or more NERF Laser Ops Pro blasters (not needed for the demo).
+- An Internet connection to install and to create the voices.
 
-## Installer
+## Install
 
-### Le plus simple : la version Windows
+### Easiest: the Windows build
 
-Si une version est proposée dans la page **Releases** de ce dépôt : télécharger
-`alternative_OPS-windows.zip`, le décompresser et lancer `alternative_OPS.exe`
-(ou `Simulation.bat` pour essayer sans blaster). Python n'est pas nécessaire.
+If a version is listed on the **Releases** page of this repository, download
+`alternative_OPS-windows.zip`, unzip it and run `alternative_OPS.exe` (or `Simulation.bat` to
+try it without blasters). Python is not needed.
 
-Le programme n'est pas signé : Windows peut afficher un avertissement
-(« Informations complémentaires », puis « Exécuter quand même »).
+The program is not signed, so Windows may show a warning ("More info", then "Run anyway").
 
-### Depuis le code
+### From the source code
 
-1. Installer [Python](https://www.python.org/downloads/) 3.11 ou plus récent, case
-   « Add Python to PATH » cochée.
-2. Télécharger ce dépôt (bouton **Code**, puis **Download ZIP**) et le décompresser.
-3. Double-cliquer sur `alternative_OPS.bat`, ou sur `Simulation.bat` pour la démonstration.
+1. Install [Python](https://www.python.org/downloads/) 3.11 or newer, with
+   "Add Python to PATH" ticked.
+2. Download this repository (**Code** button, then **Download ZIP**) and unzip it.
+3. Double-click `alternative_OPS.bat`, or `Simulation.bat` for the demo.
 
-## Première partie
+## First match
 
-1. Allumer les blasters, puis cliquer sur **Scan** et **Connecter**.
-2. Onglet **Joueurs** : prénom, équipe, avatar.
-3. Onglet **Réglages** : durée, score, langue, voix.
-4. **Lancer**.
+1. Turn the blasters on, then click **Scan** and **Connect**.
+2. **Players** tab: name, team, avatar.
+3. **Settings** tab: duration, score, language, voice.
+4. **Start**.
 
-Pour la TV et les téléphones, taper l'adresse affichée dans la fenêtre noire (elle finit par
-`/tv`). Au premier lancement, autoriser l'accès au réseau privé si Windows le demande.
+For the TV and phones, type the address shown in the black window (it ends with `/tv`). On first
+launch, allow access on private networks if Windows asks.
 
-## État du projet
+## Project status
 
-Version **0.1**. Elle a été vérifiée en simulation, avec un faux service vocal. La liaison
-Bluetooth a été essayée sur de vrais blasters avec une version précédente. Restent à confirmer :
-les vrais blasters avec cette version, la création des voix dans chaque langue, la TV et le
-programme Windows compilé.
+Version **0.1**. It has been checked in simulation, with a fake speech service. The Bluetooth
+link was tried on real blasters with an earlier version. Still to be confirmed: real blasters
+with this version, voice creation in each language, the TV, and the built program on a real PC.
 
-Prochaine étape envisagée : une borne autonome à base de deux ESP32-S3, qui servira aussi
-d'objectif de jeu.
+Possible next step: a standalone base station built on two ESP32-S3 boards, which would also be
+a game objective.
 
-## Vie privée
+## Privacy
 
-Les voix sont créées par un service de Microsoft (bibliothèque `edge-tts`, accès non officiel) :
-les phrases, **prénoms des joueurs compris**, lui sont envoyées. La page est visible par les
-appareils du réseau local (`--local` pour l'empêcher).
+Voices are created by a Microsoft service (`edge-tts` library, unofficial access): the phrases,
+**player names included**, are sent to it. The page is visible to devices on your local network
+(use `--local` to prevent it).
 
 ## Documentation
 
-Langues, voix, fichiers personnels, options et compilation : [docs/GUIDE.md](docs/GUIDE.md).
+Languages, voices, personal files, options and building: [docs/GUIDE.md](docs/GUIDE.md).
 
-## Crédits et licence
+## Credits and licence
 
-- Les recherches de [rschoene/Laser_0ps_bluetooth](https://github.com/rschoene/Laser_0ps_bluetooth)
-  sur le protocole Bluetooth ont été le point de départ.
-- Images créées avec des outils d'IA.
-- Code sous licence [GNU GPL v3](LICENSE). Composants utilisés : [THIRD_PARTY.md](THIRD_PARTY.md).
-
----
-
-## In English
-
-**alternative_OPS** is an unofficial, fan-made alternative for **NERF Laser Ops Pro** blasters,
-whose official app is no longer maintained. A Windows PC connects the blasters over Bluetooth,
-runs the match and shows live scores on the PC, TV and phones, with an AI-voiced announcer.
-Interface and voices in English, French, Spanish, German and Italian (change it in Settings).
-Try it without blasters with `Simulation.bat`. Not affiliated with Hasbro.
+- The research by [rschoene/Laser_0ps_bluetooth](https://github.com/rschoene/Laser_0ps_bluetooth)
+  on the Bluetooth protocol was the starting point.
+- Images made with AI tools.
+- Code under the [GNU GPL v3](LICENSE). Third-party components: [THIRD_PARTY.md](THIRD_PARTY.md).

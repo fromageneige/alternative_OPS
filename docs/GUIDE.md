@@ -1,74 +1,73 @@
-# Guide de alternative_OPS
+# alternative_OPS guide
 
-## Langue et voix
+**English** | [Français](GUIDE.fr.md)
 
-Onglet **Réglages**, partie « Langue et voix » (sur le PC) :
+## Language and voices
 
-- la langue change tout de suite la page sur tous les écrans, et la voix du commentateur ;
-- les annonces manquantes sont créées en tâche de fond, avec une barre et le **temps restant** ;
-  le jeu n'attend pas ;
-- plusieurs voix sont proposées par langue ; chaque voix garde ses fichiers ;
-- il faut Internet pour les créer ; ensuite elles fonctionnent sans.
+**Settings** tab, "Language and voice" panel (on the PC):
 
-Le journal technique (onglet Journal) est en anglais.
+- the language changes the page on every screen at once, and the announcer's voice;
+- missing announcements are created in the background, with a progress bar and the **time left**;
+  the game does not wait for them;
+- several voices are offered for each language, and each voice keeps its own files;
+- an Internet connection is needed to create them; afterwards they work offline.
 
-## Valeurs par défaut
+The technical log (Log tab) is in English.
 
-Un nouveau blaster démarre avec 20 PV, 3 vies et des tirs qui enlèvent 1 PV. Les autres réglages
-à 0 gardent la valeur d'origine du blaster.
+## Default values
 
-## Vos fichiers personnels
+A new blaster starts with 20 HP, 3 lives and shots that remove 1 HP. Other settings left at 0
+keep the blaster's own value.
 
-Le dossier `data/` est créé au lancement (avec le programme compilé, à côté de
-`alternative_OPS.exe`). Il contient les réglages, les journaux et les voix : ne pas le publier.
+## Your own files
 
-| Emplacement | Effet |
+The `data/` folder is created on first launch (with the built program, next to
+`alternative_OPS.exe`). It holds your settings, logs and voices: do not publish it.
+
+| Location | Effect |
 |---|---|
-| `data/images/logo.png`, `background.jpg`, `blaster.png` | remplacent le titre, le fond, l'image de blaster |
-| `data/sirens/nom.mp3` | ajoute une sirène dans la liste |
-| `data/fx/go.mp3`, `elim.mp3`, `out.mp3`, `respawn.mp3`, `fanfare.mp3`, `beep.mp3`, `siren.mp3` | remplacent un effet sonore |
-| `data/lang/fr.json` | corrige des textes sans toucher au programme |
+| `data/images/logo.png`, `background.jpg`, `blaster.png` | replace the title, the background, the blaster picture |
+| `data/sirens/name.mp3` | adds a siren to the list |
+| `data/fx/go.mp3`, `elim.mp3`, `out.mp3`, `respawn.mp3`, `fanfare.mp3`, `beep.mp3`, `siren.mp3` | replace a sound effect |
+| `data/lang/en.json` | fixes texts without touching the program |
 
-## Options de lancement
+## Launch options
 
-`--sim` (démonstration), `--local` (page visible sur ce PC seulement), `--port 8000`,
-`--lang fr`, `--no-browser`. Exemple : `alternative_OPS.bat --local`.
+`--sim` (demo), `--local` (page visible on this PC only), `--port 8000`, `--lang en`,
+`--no-browser`. Example: `alternative_OPS.bat --local`.
 
-## Sécurité
+## Security
 
-La page est visible par les appareils du réseau local. Ils ne peuvent que la regarder, sauf si
-« Télécommande TV et téléphones » est activée (lancer, arrêter, pause, volume). Les réglages ne
-se changent que depuis le PC. La commande de sauvegarde en mémoire du blaster n'est jamais
-envoyée.
+The page is visible to devices on your local network. They can only watch, unless the TV and
+phone remote control is turned on (start, stop, pause, volume). Settings can only be changed from
+the PC. The command that saves to the blaster's memory is never sent.
 
-## Compiler le programme Windows
+## Building the Windows program
 
-**Sur son PC** : double-cliquer sur `Compiler.bat`. Le résultat est le dossier
-`dist\alternative_OPS\`. Recompiler efface ce dossier, `data` compris : jouer depuis une copie.
+**On your PC**: double-click `Compiler.bat`. The result is the `dist\alternative_OPS\` folder.
+Building again erases that folder, `data` included, so play from a copy.
 
-**Par GitHub** : onglet **Actions**, « Compilation Windows », **Run workflow**. Le programme est
-ensuite dans les fichiers (artifacts) de l'exécution. Pousser une étiquette `v0.1.0` crée en plus
-une release avec le zip.
+**On GitHub**: **Actions** tab, "Compilation Windows", **Run workflow**. The program is then in
+the run's artifacts. Pushing a `v0.1.0` tag also creates a release with the zip.
 
-## Organisation du code
+## Code layout
 
-| Dossier | Contenu |
+| Folder | Content |
 |---|---|
-| `alternative_ops/` | `ble.py` (Bluetooth), `game.py` (règles), `voices.py` (voix), `server.py`, ... |
-| `web/` | la page : `index.html`, `style.css`, fichiers `.js` |
-| `lang/` | un fichier par langue (textes et phrases du commentateur) |
-| `assets/` | avatars, fond, effets sonores |
-| `tools/` | `check_lang.py` : vérifie les fichiers de langue |
+| `alternative_ops/` | `ble.py` (Bluetooth), `game.py` (rules), `voices.py` (voices), `server.py`, ... |
+| `web/` | the page: `index.html`, `style.css`, `.js` files |
+| `lang/` | one file per language (texts and announcer phrases) |
+| `assets/` | avatars, background, sound effects |
+| `tools/` | `check_lang.py`: checks the language files |
 
-## Ajouter ou corriger une langue
+## Adding or fixing a language
 
-Copier `lang/en.json` sous un nouveau code (`lang/pt.json`), traduire les textes en gardant les
-variables `{entre accolades}`, choisir des voix dans `meta.voices` (liste complète :
-`edge-tts --list-voices`), puis lancer `python tools/check_lang.py`.
+Copy `lang/en.json` under a new code (`lang/pt.json`), translate the texts while keeping the
+`{variables}` in braces, choose voices in `meta.voices` (full list: `edge-tts --list-voices`),
+then run `python tools/check_lang.py`.
 
-## Venir d'une version précédente
+## Coming from an earlier version
 
-- **Depuis LaserOps 0.1** : copier son dossier `data` à côté de `alternative_OPS.bat`.
-- **Depuis les anciens scripts** : copier `laserops_web_config.json` à côté de
-  `alternative_OPS.bat` avant le premier lancement, et le contenu de `voix_cache/` dans
-  `data/voice_cache/`.
+- **From LaserOps 0.1**: copy its `data` folder next to `alternative_OPS.bat`.
+- **From the old scripts**: copy `laserops_web_config.json` next to `alternative_OPS.bat` before
+  the first launch, and the content of `voix_cache/` into `data/voice_cache/`.
