@@ -65,7 +65,7 @@ launch, allow access on private networks if Windows asks.
 
 ## Project status
 
-Version **0.1**. It has been checked in simulation, with a fake speech service. The Bluetooth
+Version **0.1.1** ([changelog](CHANGELOG.md)). It has been checked in simulation, with a fake speech service. The Bluetooth
 link was tried on real blasters with an earlier version. Still to be confirmed: real blasters
 with this version, voice creation in each language, the TV, and the built program on a real PC.
 

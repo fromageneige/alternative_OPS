@@ -45,7 +45,7 @@ jobs:
           $out = 'dist/alternative_OPS'
           Remove-Item -Recurse -Force "$out/data" -ErrorAction SilentlyContinue
           Set-Content "$out/Simulation.bat" -Encoding ascii -Value '@echo off', 'cd /d "%~dp0"', 'alternative_OPS.exe --sim'
-          Copy-Item LICENSE, THIRD_PARTY.md $out
+          Copy-Item LICENSE, THIRD_PARTY.md, CHANGELOG.md $out
           Compress-Archive -Path $out -DestinationPath alternative_OPS-windows.zip
 
       - uses: actions/upload-artifact@v7

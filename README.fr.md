@@ -66,7 +66,7 @@ Pour la TV et les téléphones, taper l'adresse affichée dans la fenêtre noire
 
 ## État du projet
 
-Version **0.1**. Elle a été vérifiée en simulation, avec un faux service vocal. La liaison
+Version **0.1.1** ([journal des versions](CHANGELOG.md)). Elle a été vérifiée en simulation, avec un faux service vocal. La liaison
 Bluetooth a été essayée sur de vrais blasters avec une version précédente. Restent à confirmer :
 les vrais blasters avec cette version, la création des voix dans chaque langue, la TV et le
 programme Windows compilé.
