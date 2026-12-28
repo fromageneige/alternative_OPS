@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The guide and the on-screen messages explain how to switch a blaster on in Bluetooth mode (hold
+  the trigger while pressing power). The messages will be in the next build.
+
 ## 0.1.1 - 2026-12-28
 
 ### Fixed

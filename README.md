@@ -55,7 +55,8 @@ The program is not signed, so Windows may show a warning ("More info", then "Run
 
 ## First match
 
-1. Turn the blasters on, then click **Scan** and **Connect**.
+1. Turn each blaster on in Bluetooth mode: **hold the trigger while pressing the power button**.
+   Then click **Scan** and **Connect**.
 2. **Players** tab: name, team, avatar.
 3. **Settings** tab: duration, score, language, voice.
 4. **Start**.

@@ -2,6 +2,12 @@
 
 [English](GUIDE.md) | **Français**
 
+## Allumer les blasters
+
+Pour être trouvé par le programme, un blaster doit être en mode Bluetooth : **maintenir la
+gâchette en appuyant sur le bouton power**. Une partie demande au moins 2 blasters, dans des camps
+différents.
+
 ## Langue et voix
 
 Onglet **Réglages**, partie « Langue et voix » (sur le PC) :

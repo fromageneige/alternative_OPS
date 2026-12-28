@@ -2,6 +2,11 @@
 
 **English** | [Français](GUIDE.fr.md)
 
+## Switching the blasters on
+
+To be found by the program, a blaster must be in Bluetooth mode: **hold the trigger while pressing
+the power button**. A match needs at least 2 blasters, on different sides.
+
 ## Language and voices
 
 **Settings** tab, "Language and voice" panel (on the PC):

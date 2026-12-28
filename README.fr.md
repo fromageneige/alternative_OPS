@@ -56,7 +56,8 @@ Le programme n'est pas signé : Windows peut afficher un avertissement
 
 ## Première partie
 
-1. Allumer les blasters, puis cliquer sur **Scan** et **Connecter**.
+1. Allumer chaque blaster en mode Bluetooth : **maintenir la gâchette en appuyant sur le bouton
+   power**. Puis cliquer sur **Scan** et **Connecter**.
 2. Onglet **Joueurs** : prénom, équipe, avatar.
 3. Onglet **Réglages** : durée, score, langue, voix.
 4. **Lancer**.
