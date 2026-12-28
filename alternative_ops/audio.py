@@ -14,6 +14,8 @@ from .voices import VoiceStudio, slug
 RATE = 16000
 # "classic" est un fichier (assets/fx/siren.mp3), les autres sont calculees ici
 SIRENS = ("classic", "twotone", "rising", "airraid", "horn", "beeps")
+# musique de fond : vos fichiers, rien n'est fourni avec le programme
+MUSIC_TYPES = {".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".m4a": "audio/mp4", ".wav": "audio/wav"}
 
 
 def mp3_frames(data: bytes) -> bytes:
@@ -36,6 +38,11 @@ class Sounds:
         self.studio = studio
         self.fx_folders = (data / "fx", assets / "fx")
         self.siren_folder = data / "sirens"      # vos sirenes : n'importe quel MP3
+        self.music_folder = data / "music"       # vos musiques de fond
+        try:
+            self.music_folder.mkdir(parents=True, exist_ok=True)     # pour que le dossier se trouve
+        except OSError:
+            pass
 
     def get(self, key: str):
         if not re.fullmatch(r"[a-z0-9-]+", key):
@@ -63,6 +70,27 @@ class Sounds:
     def sirens(self) -> list:
         """[identifiant, nom] ; le nom des sirenes fournies est traduit par la page."""
         return [[s, ""] for s in SIRENS] + [[key, f.stem] for key, f in self.own_sirens().items()]
+
+    def own_music(self) -> dict:
+        if not self.music_folder.is_dir():
+            return {}
+        return {slug(f.stem): f for f in sorted(self.music_folder.iterdir())
+                if f.suffix.lower() in MUSIC_TYPES and f.is_file() and slug(f.stem)}
+
+    def music_list(self) -> list:
+        return [[key, f.stem] for key, f in self.own_music().items()]
+
+    def music_track(self, choice: str) -> str:
+        """Le morceau a jouer : celui choisi, sinon le premier du dossier ; "off" = aucun."""
+        tracks = self.own_music()
+        if choice == "off" or not tracks:
+            return ""
+        return choice if choice in tracks else next(iter(tracks))
+
+    def music(self, name: str):
+        """(contenu, type) du morceau demande, ou None."""
+        f = self.own_music().get(name)
+        return (f.read_bytes(), MUSIC_TYPES[f.suffix.lower()]) if f else None
 
     def siren(self, name: str, seconds: int):
         """(contenu, type) de la sirene demandee, ou None."""

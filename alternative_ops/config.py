@@ -9,7 +9,7 @@ from pathlib import Path
 DEFAULTS = {
     "duration": 300, "pre_delay": 10, "volume": 15, "cut_out": True, "cd_max": 10, "cd_inc": 0,
     "remote": False, "points_kill": 10, "goal_points": 0, "goal_kills": 0,
-    "siren": "classic", "siren_at": 10, "siren_loop": True,
+    "siren": "classic", "siren_at": 10, "siren_loop": True, "music": "",
     "lang": "", "voices": {}, "voice_auto": True,
 }
 # ancien fichier de reglages (versions precedentes, a un seul script)

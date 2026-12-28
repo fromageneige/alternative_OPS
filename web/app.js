@@ -127,6 +127,7 @@ async function tick(){
     $('#vol').textContent=s.opts.volume?s.opts.volume+' / 31':t('volume.muted');
     $('#addr').textContent=s.address?t('menu.tv_address',{address:s.address}):'';
     announce(s);
+    music(s.music_track,s.phase);
     const pb=$('#pause'),held=s.phase==='pause'||s.phase==='resume';
     pb.dataset.a=held?'resume':'pause';pb.textContent=t(held?'btn.resume':'btn.pause');pb.disabled=!['play','pause'].includes(s.phase);
     $('#hold').hidden=s.phase!=='pause';
@@ -154,6 +155,7 @@ async function tick(){
     if(!result){$('#end').hidden=true;shown=0}
     else if(closed!==result.id&&shown!==result.id){shown=result.id;showEnd();say(result.voice)}
     options($('[data-o=siren]'),s.sirens.map(([v,label])=>[v,label||t('siren.'+v)]));
+    options($('[data-o=music]'),[['',t('music.auto')],['off',t('music.off')],...s.music]);
     options($('[data-o=lang]'),s.languages);
     options($('[data-o=voice]'),s.voices.map(([label,v])=>[v,label]));
     const current={...s.opts,lang:s.lang,voice:s.voice};

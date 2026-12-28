@@ -775,6 +775,8 @@ class GameBench(ble.Bench):
                 self.opts[key] = bool(c[key])
         if c.get("siren") in dict(self.sounds.sirens()):
             self.opts["siren"] = c["siren"]
+        if "music" in c and (c["music"] in ("", "off") or c["music"] in self.sounds.own_music()):
+            self.opts["music"] = c["music"]
         if c.get("lang") in dict(self.i18n.languages()) and c["lang"] != self.i18n.lang:
             self.opts["lang"] = self.i18n.set(c["lang"])
             self.message = None
@@ -919,5 +921,6 @@ class GameBench(ble.Bench):
             "score": self.score_table(rnd) if playing or phase == "over" else [], "goal": goal,
             "resume_in": max(0, int(rnd["paused"]["back"] - now + 0.99)) if phase == "resume" else 0,
             "sirens": self.sounds.sirens(), "avatars": self.avatars.names,
+            "music": self.sounds.music_list(), "music_track": self.sounds.music_track(self.opts["music"]),
             "images": sorted(media.images(self.assets, self.data)), "cues": self.cues,
             "log": self.lines, "scanning": self.scanning}

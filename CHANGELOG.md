@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- Background music from your own audio files in `data/music/`: it plays during the match, pauses with
+  it and gets quieter while the announcer speaks. Muted by default on the TV page.
+
 ### Changed
 
 - The guide and the on-screen messages explain how to switch a blaster on in Bluetooth mode (hold

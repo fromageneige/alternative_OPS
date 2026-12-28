@@ -34,6 +34,7 @@ Le dossier `data/` est créé au lancement (avec le programme compilé, à côt�
 |---|---|
 | `data/images/logo.png`, `background.jpg`, `blaster.png` | remplacent le titre, le fond, l'image de blaster |
 | `data/sirens/nom.mp3` | ajoute une sirène dans la liste |
+| `data/music/nom.mp3` (aussi OGG, M4A, WAV) | musique de fond pendant les parties, aucune n'est fournie |
 | `data/fx/go.mp3`, `elim.mp3`, `out.mp3`, `respawn.mp3`, `fanfare.mp3`, `beep.mp3`, `siren.mp3` | remplacent un effet sonore |
 | `data/lang/fr.json` | corrige des textes sans toucher au programme |
 

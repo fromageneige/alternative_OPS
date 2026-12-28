@@ -118,6 +118,12 @@ def make_server(bench: GameBench, loop: asyncio.AbstractEventLoop, host: str, po
                     self.send_sound(*sound)
                 else:
                     self.not_found()
+            elif path == "/music":
+                sound = bench.sounds.music(query.get("n", ""))
+                if sound:
+                    self.send_sound(*sound)
+                else:
+                    self.not_found()
             else:
                 self.not_found()
 

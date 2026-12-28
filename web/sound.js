@@ -5,12 +5,26 @@ const au=new Audio();au.preload='auto';
 let voix=100;try{const v=parseInt(localStorage.getItem('voix'),10);if(v>=0&&v<=100)voix=v}catch(e){}
 function setVoix(d){voix=Math.max(0,Math.min(100,voix+d));au.volume=voix/100;$('#vv').textContent=voix+' %';
   try{localStorage.setItem('voix',voix)}catch(e){}}
+// musique de fond : un second lecteur ; coupée par défaut sur la TV, qui ne mélange pas toujours deux sons
+const bg=new Audio();bg.loop=true;bg.preload='auto';let bgTrack='';
+let mus=location.pathname==='/tv'?0:40;try{const v=parseInt(localStorage.getItem('musique'),10);if(v>=0&&v<=100)mus=v}catch(e){}
+function bgLevel(){bg.volume=mus/100*(playing?.3:1)}   // plus bas pendant les annonces
+function setMus(d){mus=Math.max(0,Math.min(100,mus+d));bgLevel();$('#mv').textContent=mus+' %';
+  try{localStorage.setItem('musique',mus)}catch(e){}}
+function music(track,phase){
+  if(phase==='play'&&track&&mus>0){
+    if(bgTrack!==track){bgTrack=track;bg.src='/music?n='+encodeURIComponent(track)}
+    if(bg.paused){const p=bg.play();if(p)p.catch(()=>{})}}
+  else if(!bg.paused)bg.pause();
+  if(!['play','pause','resume'].includes(phase)&&bg.currentTime)bg.currentTime=0;
+  bgLevel()}
+$('#mm').onclick=()=>setMus(-5);$('#mp').onclick=()=>setMus(5);setMus(0);
 $('#vm').onclick=()=>setVoix(-5);$('#vp').onclick=()=>setVoix(5);setVoix(0);
 function sndLabel(){$('#snd').textContent=!soundOn?t('sound.off'):ready?t('sound.on'):blocked?t('sound.blocked',{reason:blocked}):t('sound.enable')}
 // la voix fait partie de l'adresse : le navigateur ne rejoue pas l'annonce d'une autre langue
 const sayUrl=files=>'/say?f='+files.join(',')+'&v='+encodeURIComponent(voiceId);
 function done(){clearTimeout(watchdog);playing=false;next()}
-function next(){clearTimeout(watchdog);const it=queue.shift();if(!it){playing=false;return}playing=true;
+function next(){clearTimeout(watchdog);const it=queue.shift();if(!it){playing=false;bgLevel();return}playing=true;bgLevel();
   au.loop=!!it.loop;au.src=it.url||sayUrl(it.files);watchdog=it.loop?0:setTimeout(done,20000);
   const pr=au.play();if(pr)pr.then(()=>{ready=true;blocked='';sndLabel()}).catch(e=>{blocked=e.name;if(e.name==='NotAllowedError'){ready=false;queue=[];playing=false;clearTimeout(watchdog)}else done();sndLabel()})}
 au.onended=done;au.onerror=done;
@@ -22,7 +36,7 @@ function say(files,important=true){if(!soundOn||!ready)return;
 function sayNow(files){queue=[];playing=false;say(files)}
 // sirene : un son a part, qui remplace tout le reste (un seul lecteur, plus sur sur une TV)
 function playNow(url,loop){if(!soundOn||!ready)return false;queue=[{url,loop,important:true}];playing=false;next();return true}
-function hush(){queue=[];clearTimeout(watchdog);au.pause();au.loop=false;playing=false}
+function hush(){queue=[];clearTimeout(watchdog);au.pause();au.loop=false;playing=false;bgLevel()}
 const sirenUrl=(name,secs)=>'/siren?n='+encodeURIComponent(name)+'&s='+secs;
 let sirenOn=false;
 let wasReady=false;

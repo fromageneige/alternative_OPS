@@ -80,7 +80,7 @@ label{display:block;color:var(--dim);font-size:13px;margin-top:10px;letter-spaci
 .meters{flex:1}.meter{display:grid;grid-template-columns:74px 1fr 34px;gap:8px;align-items:center;font-size:12px;color:var(--dim);text-transform:uppercase;margin:5px 0}
 .meter i{display:block;height:9px;background:#22304a}.meter i u{display:block;height:100%;background:var(--c);animation:grow 1s}@keyframes grow{from{width:0}}
 .meter b{color:var(--txt);font-size:16px;text-align:right}
-#vv,#vol{text-align:center;color:var(--cyan);white-space:nowrap}
+#vv,#mv,#vol{text-align:center;color:var(--cyan);white-space:nowrap}
 .specs{font-size:13px;color:var(--cyan);margin:6px 4px 0}
 #ko{position:fixed;left:0;right:0;bottom:8vh;z-index:8;text-align:center;pointer-events:none;font-size:clamp(24px,5vw,60px);font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#fff;padding:14px;
  background:linear-gradient(90deg,#0000,#d9162bee 15% 85%,#0000);animation:pop .4s}#ko[hidden]{display:none}

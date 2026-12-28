@@ -33,6 +33,7 @@ The `data/` folder is created on first launch (with the built program, next to
 |---|---|
 | `data/images/logo.png`, `background.jpg`, `blaster.png` | replace the title, the background, the blaster picture |
 | `data/sirens/name.mp3` | adds a siren to the list |
+| `data/music/name.mp3` (also OGG, M4A, WAV) | background music during matches, none is supplied |
 | `data/fx/go.mp3`, `elim.mp3`, `out.mp3`, `respawn.mp3`, `fanfare.mp3`, `beep.mp3`, `siren.mp3` | replace a sound effect |
 | `data/lang/en.json` | fixes texts without touching the program |
 
