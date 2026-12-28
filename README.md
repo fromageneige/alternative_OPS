@@ -66,9 +66,9 @@ launch, allow access on private networks if Windows asks.
 
 ## Project status
 
-Version **0.1.1** ([changelog](CHANGELOG.md)). It has been checked in simulation, with a fake speech service. The Bluetooth
-link was tried on real blasters with an earlier version. Still to be confirmed: real blasters
-with this version, voice creation in each language, the TV, and the built program on a real PC.
+Version **0.1.1** ([changelog](CHANGELOG.md)). **Played for real with 4 blasters: 3 AlphaPoint and
+1 DeltaBurst.** Still to be confirmed: voice creation in every language, the TV display, and what
+happens when a blaster goes out of Bluetooth range.
 
 Possible next step: a standalone base station built on two ESP32-S3 boards, which would also be
 a game objective.

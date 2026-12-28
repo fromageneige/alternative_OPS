@@ -67,13 +67,12 @@ Pour la TV et les téléphones, taper l'adresse affichée dans la fenêtre noire
 
 ## État du projet
 
-Version **0.1.1** ([journal des versions](CHANGELOG.md)). Elle a été vérifiée en simulation, avec un faux service vocal. La liaison
-Bluetooth a été essayée sur de vrais blasters avec une version précédente. Restent à confirmer :
-les vrais blasters avec cette version, la création des voix dans chaque langue, la TV et le
-programme Windows compilé.
+Version **0.1.1** ([journal des versions](CHANGELOG.md)). **Joué en réel avec 4 blasters : 3 AlphaPoint
+et 1 DeltaBurst.** Restent à confirmer : la création des voix dans chaque langue, l'affichage sur
+TV, et ce qui se passe quand un blaster sort de la portée Bluetooth.
 
-Prochaine étape envisagée : une borne autonome à base de deux ESP32-S3, qui servira aussi
-d'objectif de jeu.
+Piste suivante : une borne autonome à base de deux cartes ESP32-S3, qui servirait aussi d'objectif
+de jeu.
 
 ## Vie privée
 
