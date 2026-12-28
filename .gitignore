@@ -4,5 +4,6 @@ dist/
 data/
 __pycache__/
 *.zip
+!assets/avatars.zip
 *.jsonl
 laserops_web_config.json

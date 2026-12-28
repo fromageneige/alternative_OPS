@@ -33,7 +33,10 @@ jobs:
         run: |
           $p = Start-Process dist/alternative_OPS/alternative_OPS.exe -PassThru -ArgumentList '--sim','--local','--no-browser','--port','8765'
           Start-Sleep -Seconds 15
-          try { Invoke-WebRequest http://127.0.0.1:8765/state -UseBasicParsing | Out-Null }
+          try {
+            Invoke-WebRequest http://127.0.0.1:8765/state -UseBasicParsing | Out-Null
+            Invoke-WebRequest http://127.0.0.1:8765/avatar/eclair-tete-0.webp -UseBasicParsing | Out-Null
+          }
           finally { Stop-Process -Id $p.Id -Force; Start-Sleep -Seconds 2 }
 
       - name: Preparer le zip
