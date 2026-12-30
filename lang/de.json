@@ -117,6 +117,7 @@
   "signal.weak": "schwach",
   "signal.line": "Signal {level} ({rssi} dBm)",
   "setup.blaster": "Blaster {address}",
+  "setup.locked": "Die Spielereinstellungen sind während des Spiels gesperrt.",
   "setup.name": "Name",
   "setup.team": "Team / Farbe",
   "setup.avatar": "Avatar (übernimmt dann die Teamfarbe)",

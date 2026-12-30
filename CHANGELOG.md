@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Fixed
+
+- Player settings (name, team, avatar, health and so on) are now locked while a match is running:
+  changing them mid-match caused problems.
+
 ### Added
 
 - Background music from your own audio files in `data/music/`: it plays during the match, pauses with

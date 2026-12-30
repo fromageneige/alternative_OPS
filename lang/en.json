@@ -124,6 +124,7 @@
   "signal.weak": "weak",
   "signal.line": "Signal {level} ({rssi} dBm)",
   "setup.blaster": "Blaster {address}",
+  "setup.locked": "Player settings are locked during a match.",
   "setup.name": "Name",
   "setup.team": "Team / colour",
   "setup.avatar": "Avatar (then takes the team colour)",

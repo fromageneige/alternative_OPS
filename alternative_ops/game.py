@@ -794,6 +794,10 @@ class GameBench(ble.Bench):
     async def command(self, c: dict) -> None:
         action = c.get("action")
         self.message = None
+        # changer un joueur en pleine manche fausserait les scores et les reglages deja envoyes
+        if action in ("player", "copy") and (self.running() or self.starting or self.ending):
+            self.tell("setup.locked")
+            return
         if action == "scan":
             await self.start_scan()
         elif action == "connect":

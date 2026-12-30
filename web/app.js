@@ -59,9 +59,10 @@ function fitCards(n){
   if(z<1)g.style.zoom=z}
 addEventListener('resize',()=>fitCards($('#cards').querySelectorAll('.card').length));
 let setupKey='';
-function setup(players){
-  const key=LANG+players.map(p=>[p.address,p.custom_name,p.team,p.hp_start,p.lives_max,p.damage,p.respawn,p.ammo_max,p.reload,p.avatar,p.batt,p.batt_pct,signal(p.rssi),p.model,avatars.length]).join();
-  if(key===setupKey||$('#setup').contains(document.activeElement))return; setupKey=key;
+function setup(players,locked){
+  $('#locked').hidden=!locked;
+  const key=LANG+locked+players.map(p=>[p.address,p.custom_name,p.team,p.hp_start,p.lives_max,p.damage,p.respawn,p.ammo_max,p.reload,p.avatar,p.batt,p.batt_pct,signal(p.rssi),p.model,avatars.length]).join();
+  if(key===setupKey||(!locked&&$('#setup').contains(document.activeElement)))return; setupKey=key;
   $('#setup').replaceChildren(...players.map(p=>{
     const c=el('div','card panel');c.style.setProperty('--c',COL[p.team]);c.append(el('div','tag',t('setup.blaster',{address:p.address})));
     const field=(label,k,type)=>{const l=el('label','',t(label)),i=el('input');i.type=type;i.value=p[k];
@@ -85,6 +86,7 @@ function setup(players){
     field('setup.reload','reload','number');
     const all=el('button','',t('setup.copy_all'));all.style.marginTop='12px';
     all.onclick=()=>{setupKey='';setTimeout(()=>send({action:'copy',address:p.address}),300)};c.append(all);
+    if(locked)c.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
     return c}))}
 
 // ---- voix : avancement de la creation et temps restant
@@ -149,7 +151,7 @@ async function tick(){
     $('#rows').replaceChildren(...rank.map((p,i)=>{const tr=el('tr');
       [i+1,p.name,p.kills,p.deaths,p.hits_given,p.hits_taken,p.shots,p.shots?Math.min(100,Math.round(100*p.hits_given/p.shots))+' %':'-']
         .forEach(v=>tr.append(el('td','',v)));tr.children[1].style.color=COL[p.team];return tr}));
-    setup(s.players);
+    setup(s.players,busy);
     director(s);
     result=s.result;$('#again').hidden=!result;
     if(!result){$('#end').hidden=true;shown=0}
