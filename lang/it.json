@@ -79,6 +79,11 @@
   "phase.over": "missione finita",
   "phase.setup": "preparazione",
   "phase.closing": "debriefing, attendi",
+  "phase.sync": "sincronizzazione",
+  "btn.skip_sync": "Mostra senza aspettare",
+  "sync.title": "Riconnettiti",
+  "sync.help": "Torna vicino al computer e controlla che il tuo blaster sia acceso.",
+  "sync.left": "Classifica senza di te tra {time}",
   "banner.goal": "Obiettivo raggiunto: cessate il fuoco!",
   "banner.end": "Fine partita: cessate il fuoco!",
   "count.go": "VIA!",
@@ -193,6 +198,8 @@
   "avatar.givre": "Brina",
   "event.signal_lost": "Segnale perso: {name}",
   "event.signal_back": "Segnale ritrovato: {name}",
+  "event.sync_wait": "In attesa di riconnessione: {name}",
+  "event.sync_skipped": "Classifica senza {name}",
   "event.hit": "{shooter} colpisce {victim} (-{damage})",
   "event.respawn": "{name} rientra in gioco",
   "event.paused": "Partita in pausa",
@@ -403,6 +410,10 @@
     "È finita! Cessate il fuoco!",
     "strong"
    ],
+   "sync": [
+    "Riconnetti il tuo blaster!",
+    "strong"
+   ],
    "win-red": [
     "Vince la squadra rossa! Che partita!",
     "strong"
@@ -447,6 +458,10 @@
    "name": [
     "{a}!",
     "lively"
+   ],
+   "sync": [
+    "{a}, riconnetti il tuo blaster!",
+    "strong"
    ],
    "fall-1": [
     "{a} è eliminato!",

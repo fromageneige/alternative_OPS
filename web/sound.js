@@ -57,6 +57,9 @@ function announce(s){
   const top=s.cues.length?s.cues[s.cues.length-1].id:0;
   const o=s.opts,final=s.phase==='play'&&o.siren_at>0&&o.duration>o.siren_at&&s.left<=o.siren_at;
   const quiet=final&&o.siren_loop||s.phase==='play'&&s.left<=10&&o.duration>15;   // sir\u00e8ne et d\u00e9compte : aucune annonce par-dessus
+  // fin de partie (chrono, score atteint ou bouton Arreter) : annonce immediate, le palmares suit
+  if(['play','pause','resume'].includes(prev)&&(s.phase==='closing'||s.phase==='sync'||s.phase==='over')){sayNow(['end']);
+    banner(t(s.goal.hit?'banner.goal':'banner.end'),4000)}
   if(lastCue!==null&&!quiet)s.cues.filter(c=>c.id>lastCue).forEach(c=>say(c.files,c.important));
   lastCue=Math.max(lastCue||0,top);
   const tick=s.left!==lastLeft;
@@ -70,8 +73,5 @@ function announce(s){
   if(final&&!sirenOn&&s.left>0)sirenOn=playNow(sirenUrl(o.siren,o.siren_loop?s.left:4),o.siren_loop);
   if(sirenOn&&s.phase==='pause')hush();
   if(s.phase!=='play')sirenOn=false;
-  // fin de partie (chrono, score atteint ou bouton Arreter) : annonce immediate, le palmares suit
-  if(['play','pause','resume'].includes(prev)&&(s.phase==='closing'||s.phase==='over')){sayNow(['end']);
-    banner(t(s.goal.hit?'banner.goal':'banner.end'),4000)}
   lastLeft=s.left}
 let lastCue=null,lastResume=0;

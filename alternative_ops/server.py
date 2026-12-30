@@ -13,7 +13,7 @@ from . import media, paths
 from .game import GameBench
 
 # commandes permises a la TV et aux telephones quand la telecommande est autorisee
-REMOTE_ACTIONS = ("scan", "connect", "start", "pause", "resume", "stop", "unstick", "volume", "objective")
+REMOTE_ACTIONS = ("scan", "connect", "start", "pause", "resume", "stop", "skip_sync", "unstick", "volume", "objective")
 PAGES = {"/": ("index.html", "text/html"), "/tv": ("index.html", "text/html"),
          "/style.css": ("style.css", "text/css"),
          **{f"/{n}.js": (f"{n}.js", "text/javascript")

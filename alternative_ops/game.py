@@ -70,6 +70,10 @@ class Player:
 SAVED = ("name", *SETTINGS, "orig", "base", "avatar", "batt_full", "model")
 
 
+SYNC_WAIT = 60          # secondes laissees a un blaster pour revenir avant le palmares
+SYNC_REPEAT = 20        # la demande est redite a la voix
+
+
 class GameBench(ble.Bench):
     """Ajoute au moteur Bluetooth le suivi de la partie (blasters connectes toute la manche)."""
 
@@ -83,6 +87,7 @@ class GameBench(ble.Bench):
         self.message = None              # {"key":..., "vars":...} affiche sous le menu
         self.lines: list[str] = []
         self.ending = False
+        self.sync = None          # releve final en attente d'un blaster
         self.starting = False
         self.end_lock = asyncio.Lock()
         self.assets, self.data = assets, data
@@ -473,6 +478,19 @@ class GameBench(ble.Bench):
             self.cue(["fx-respawn", *back], important=False)
 
     # ---- eliminations et score
+    def credit_kill(self, link) -> None:
+        """Attribue l'elimination au dernier tireur connu, avec les points d'equipe."""
+        p = self.player(link)
+        killer = self.players.get(p.last_hitter)
+        if not killer or (self.round and self.round.get("goal_hit")):   # plus rien ne compte apres le score atteint
+            return
+        killer.kills += 1
+        if (self.round and self.round.get("teams")                           # pas de points sur un coequipier
+                and self.side(self.links[p.last_hitter]) != self.side(link)):
+            killer.points += self.round["points_kill"]
+            self.add_points(self.side(self.links[p.last_hitter]), self.round["points_kill"])
+        self.check_goal()
+
     def eliminated(self, link, deaths: int) -> None:
         p = self.player(link)
         if p.out:          # deja hors jeu : ne compte plus et ne rapporte rien
@@ -480,15 +498,8 @@ class GameBench(ble.Bench):
             return
         p.deaths, p.disabled, p.hp = deaths, True, 0
         p.down_at = time.time()
-        reached = self.round and self.round.get("goal_hit")     # plus rien ne compte apres le score atteint
         killer = self.players.get(p.last_hitter)
-        if killer and not reached:
-            killer.kills += 1
-            if (self.round and self.round.get("teams")                       # pas de points sur un coequipier
-                    and self.side(self.links[p.last_hitter]) != self.side(link)):
-                killer.points += self.round["points_kill"]
-                self.add_points(self.side(self.links[p.last_hitter]), self.round["points_kill"])
-            self.check_goal()
+        self.credit_kill(link)
         if killer:
             self.event("event.eliminated_by", "down", name=self.name(p), killer=self.name(killer))
         else:
@@ -554,6 +565,84 @@ class GameBench(ble.Bench):
             rnd["over"] = True
             self.spawn(self.end_early(rnd, "event.last_side"))
 
+    # ---- releve final : avant le palmares, chaque blaster doit avoir rendu son etat
+    async def final_state(self, link, rnd: dict, state: dict) -> bool:
+        """Lit l'etat (40), arrete le blaster (42) et relit ses tirs (47) ; faux s'il ne repond pas."""
+        try:
+            if not link.connected and not await self.connect(link.address, tries=1):
+                return False
+            if state["over"]:       # releve abandonne entre-temps : surtout ne plus rien envoyer
+                return False
+            now = await self.request(link, b"\x40", lambda d: d[:1] == b"\x40" and len(d) >= 4,
+                                     timeout=2.0, why="final state (40)")
+            await self.send(link, b"\x42", "end of round (42)")
+            shots = await self.request(link, b"\x47", lambda d: d[:1] == b"\x47" and len(d) >= 3,
+                                       timeout=3.0, why="final shots (47)")
+        except Exception as exc:  # noqa: BLE001
+            self.log("WARN", f"Sync: {exc!r}", link)
+            return False
+        if shots is None or state["over"] or self.round is not rnd:
+            return False
+        p = self.player(link)
+        p.shots = max(p.shots, (shots[1] << 8) | shots[2])
+        if now and now[1] > p.deaths and not p.out:     # elimine pendant qu'il etait hors de portee
+            p.deaths = now[1]
+            p.out = bool(p.lives_max and p.deaths >= p.lives_max)
+            self.credit_kill(link)
+        return True
+
+    def ask_sync(self, links) -> None:
+        files = ["fx-beep"]
+        for lk in links:
+            files += self.sentence(f"sync-{slug(self.player(lk).name)}", [self.voice_name(lk), "sync"])
+        self.cue(files)
+
+    async def sync_round(self, rnd: dict) -> None:
+        """Releve tous les blasters de la manche. S'il en manque, on le demande a l'ecran et a la voix
+        jusqu'a son retour, au bouton « sans attendre » ou pendant SYNC_WAIT secondes."""
+        rnd["running"] = False              # plus de tirs comptes ni de resynchro en parallele
+        state = {"missing": [], "over": False, "skip": asyncio.Event(), "until": 0.0}
+        links = rnd["links"]
+        present = [lk for lk in links if lk.connected]
+        answers = await asyncio.gather(*(self.final_state(lk, rnd, state) for lk in present))
+        answered = [lk for lk, ok in zip(present, answers) if ok]
+        missing = [lk for lk in links if lk not in answered]
+        if not missing:
+            return
+        state["missing"], state["until"] = missing, time.time() + SYNC_WAIT
+        self.sync = state
+        for lk in missing:
+            self.event("event.sync_wait", name=self.name(self.player(lk)))
+        tasks: dict = {}
+        skip = asyncio.ensure_future(state["skip"].wait())
+        spoken = 0.0
+        try:
+            await self.start_scan()
+            while missing and not skip.done() and time.time() < state["until"]:
+                if time.time() - spoken >= SYNC_REPEAT:
+                    spoken = time.time()
+                    self.ask_sync(missing)
+                for lk in missing:
+                    if lk.address not in tasks:
+                        tasks[lk.address] = asyncio.ensure_future(self.final_state(lk, rnd, state))
+                await asyncio.wait([*tasks.values(), skip], timeout=1.0, return_when=asyncio.FIRST_COMPLETED)
+                for lk in list(missing):
+                    task = tasks.get(lk.address)
+                    if task and task.done():
+                        del tasks[lk.address]
+                        if task.result():
+                            missing.remove(lk)
+                            self.event("event.signal_back", name=self.name(self.player(lk)))
+                        else:
+                            await asyncio.sleep(0.5)
+        finally:
+            # une connexion encore en cours se termine seule, sans rien envoyer
+            state["over"] = True
+            skip.cancel()
+            self.sync = None
+        for lk in missing:
+            self.event("event.sync_skipped", name=self.name(self.player(lk)))
+
     # ---- fin de partie
     async def end_early(self, rnd: dict, reason: str) -> None:
         self.event(reason)
@@ -576,6 +665,12 @@ class GameBench(ble.Bench):
         async with self.end_lock:
             self.ending = True
             try:
+                rnd = self.round
+                # "running" : premiere cloture de cette manche (pas un deblocage lance ensuite)
+                if rnd and rnd.get("running") and time.time() >= rnd["start"]:
+                    slots = slots or sorted({lk.slot for lk in links})
+                    await self.sync_round(rnd)
+                    links = [lk for lk in links if lk.connected]
                 await self.ask_battery(links)        # avant que les blasters ne se deconnectent
                 await asyncio.sleep(0.4)
                 if self.round:
@@ -822,6 +917,9 @@ class GameBench(ble.Bench):
             self.round["end"] = min(self.round["end"], time.time())
             self.round["paused"] = None
             await self.finish(self.blasters())
+        elif action == "skip_sync":
+            if self.sync:
+                self.sync["skip"].set()
         elif action == "pause":
             await self.pause()
         elif action == "resume":
@@ -909,6 +1007,8 @@ class GameBench(ble.Bench):
                 phase, left = "over", 0
         if self.starting:
             phase = "setup"
+        elif self.sync:
+            phase, left = "sync", 0
         elif self.ending and not (rnd and rnd.get("result")):
             phase = "closing"
         return phase, int(left + 0.99)
@@ -917,7 +1017,7 @@ class GameBench(ble.Bench):
         now = time.time()
         rnd = self.round
         phase, left = self.phase(now)
-        playing = phase in ("play", "pause", "resume", "closing")
+        playing = phase in ("play", "pause", "resume", "closing", "sync")
         goal = {"value": rnd.get("goal", 0) if rnd and playing else 0, "hit": bool(rnd and rnd.get("goal_hit"))}
         meta = self.i18n.pack()["meta"]
         return {
@@ -926,6 +1026,9 @@ class GameBench(ble.Bench):
             "voicegen": self.studio.progress(),
             "players": [self.player_state(lk, now) for lk in sorted(self.blasters(), key=lambda x: x.slot)],
             "feed": self.feed, "message": self.message, "address": self.address,
+            "sync": {"left": max(0, int(self.sync["until"] - now + 0.99)),
+                     "players": [{"name": self.name(self.player(lk)), "team": lk.team}
+                                 for lk in self.sync["missing"]]} if self.sync else None,
             "result": rnd.get("result") if rnd and phase == "over" else None,
             "score": self.score_table(rnd) if playing or phase == "over" else [], "goal": goal,
             "resume_in": max(0, int(rnd["paused"]["back"] - now + 0.99)) if phase == "resume" else 0,

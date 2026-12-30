@@ -4,8 +4,7 @@
 
 ### Fixed
 
-- The screen could stay on 0:00 for up to two minutes at the end of a match: the victory screen now
-  appears right away, even if a blaster is out of reach.
+- The screen could stay on 0:00 for up to two minutes at the end of a match, with no explanation.
 - Starting a match with a missing blaster took up to two minutes.
 - Pressing Stop after a match no longer starts the closing sequence again (the button is now greyed
   out when no match is running).
@@ -14,6 +13,9 @@
 
 ### Added
 
+- At the end of a match, if a blaster is not in sync, the screen and the announcer ask that player to
+  reconnect. The victory screen follows as soon as the blaster answers, after 60 seconds, or when you
+  press "Show results now".
 - Background music from your own audio files in `data/music/`: it plays during the match, pauses with
   it and gets quieter while the announcer speaks. Muted by default on the TV page.
 

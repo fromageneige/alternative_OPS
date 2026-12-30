@@ -86,6 +86,11 @@
   "phase.over": "mission over",
   "phase.setup": "preparing",
   "phase.closing": "debriefing, please wait",
+  "phase.sync": "syncing",
+  "btn.skip_sync": "Show results now",
+  "sync.title": "Please reconnect",
+  "sync.help": "Come back near the computer and check that your blaster is on.",
+  "sync.left": "Results without you in {time}",
   "banner.goal": "Target reached: cease fire!",
   "banner.end": "Game over: cease fire!",
   "count.go": "GO!",
@@ -200,6 +205,8 @@
   "avatar.givre": "Frost",
   "event.signal_lost": "Signal lost: {name}",
   "event.signal_back": "Signal back: {name}",
+  "event.sync_wait": "Waiting to reconnect: {name}",
+  "event.sync_skipped": "Results without {name}",
   "event.hit": "{shooter} hits {victim} (-{damage})",
   "event.respawn": "{name} is back in the game",
   "event.paused": "Game paused",
@@ -410,6 +417,10 @@
     "It's over! Cease fire!",
     "strong"
    ],
+   "sync": [
+    "Reconnect your blaster!",
+    "strong"
+   ],
    "win-red": [
     "The red team wins! What a match!",
     "strong"
@@ -454,6 +465,10 @@
    "name": [
     "{a}!",
     "lively"
+   ],
+   "sync": [
+    "{a}, reconnect your blaster!",
+    "strong"
    ],
    "fall-1": [
     "{a} is eliminated!",

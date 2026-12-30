@@ -89,6 +89,13 @@ function setup(players,locked){
     if(locked)c.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
     return c}))}
 
+// ---- fin de partie : un blaster n'a pas rendu son etat, on demande de le reconnecter
+function syncScreen(sync){
+  const box=$('#sync'),opening=box.hidden&&!!sync;box.hidden=!sync;if(!sync)return;
+  $('#syncwho').replaceChildren(...sync.players.map(p=>{const li=el('li','',p.name);li.style.setProperty('--c',COL[p.team]);return li}));
+  $('#syncleft').textContent=t('sync.left',{time:duration(sync.left)});
+  if(opening&&document.body.classList.contains('view'))box.querySelector('button').focus({preventScroll:true})}
+
 // ---- voix : avancement de la creation et temps restant
 const duration=s=>s<60?t('time.seconds',{s}):t('time.minutes',{m:Math.floor(s/60),s:s%60});
 function voiceStatus(v){
@@ -135,7 +142,7 @@ async function tick(){
     $('#hold').hidden=s.phase!=='pause';
     if((prev==='countdown'||prev==='resume')&&s.phase==='play')goUntil=Date.now()+1200;prev=s.phase;
     const go=Date.now()<goUntil,cnt=$('#count'),n=s.phase==='countdown'?s.left:s.resume_in;cnt.hidden=!(go||n>0);cnt.textContent=go?t('count.go'):n;
-    const busy=['play','pause','resume','countdown','setup','closing'].includes(s.phase),onStart=document.activeElement===$('[data-a=start]');$('[data-a=start]').disabled=busy;$('[data-a=stop]').disabled=['idle','over'].includes(s.phase);
+    const busy=['play','pause','resume','countdown','setup','closing','sync'].includes(s.phase),onStart=document.activeElement===$('[data-a=start]');$('[data-a=start]').disabled=busy;$('[data-a=stop]').disabled=['idle','over','sync'].includes(s.phase);syncScreen(s.sync);
     if(busy&&onStart&&document.body.classList.contains('view'))$('[data-a=stop]').focus();$('[data-a=unstick]').disabled=busy;
     $('#log').textContent=s.log.join('\n');
     $('#cards').replaceChildren(...s.players.map(p=>card(p)));

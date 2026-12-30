@@ -79,6 +79,11 @@
   "phase.over": "Einsatz beendet",
   "phase.setup": "Vorbereitung",
   "phase.closing": "Auswertung, bitte warten",
+  "phase.sync": "Synchronisierung",
+  "btn.skip_sync": "Nicht warten",
+  "sync.title": "Bitte neu verbinden",
+  "sync.help": "Komm zurück zum Computer und prüfe, ob dein Blaster eingeschaltet ist.",
+  "sync.left": "Ergebnis ohne dich in {time}",
   "banner.goal": "Ziel erreicht: Feuer einstellen!",
   "banner.end": "Spielende: Feuer einstellen!",
   "count.go": "LOS!",
@@ -193,6 +198,8 @@
   "avatar.givre": "Frost",
   "event.signal_lost": "Signal verloren: {name}",
   "event.signal_back": "Signal wieder da: {name}",
+  "event.sync_wait": "Warten auf Verbindung: {name}",
+  "event.sync_skipped": "Ergebnis ohne {name}",
   "event.hit": "{shooter} trifft {victim} (-{damage})",
   "event.respawn": "{name} ist wieder im Spiel",
   "event.paused": "Spiel pausiert",
@@ -403,6 +410,10 @@
     "Schluss! Feuer einstellen!",
     "strong"
    ],
+   "sync": [
+    "Verbinde deinen Blaster neu!",
+    "strong"
+   ],
    "win-red": [
     "Team Rot gewinnt! Was für ein Spiel!",
     "strong"
@@ -447,6 +458,10 @@
    "name": [
     "{a}!",
     "lively"
+   ],
+   "sync": [
+    "{a}, verbinde deinen Blaster neu!",
+    "strong"
    ],
    "fall-1": [
     "{a} ist ausgeschaltet!",

@@ -79,6 +79,11 @@
   "phase.over": "misión terminada",
   "phase.setup": "preparando",
   "phase.closing": "recuento, espera",
+  "phase.sync": "sincronizando",
+  "btn.skip_sync": "Ver sin esperar",
+  "sync.title": "Vuelve a conectarte",
+  "sync.help": "Acércate al ordenador y comprueba que tu bláster está encendido.",
+  "sync.left": "Resultados sin ti en {time}",
   "banner.goal": "¡Objetivo alcanzado: alto el fuego!",
   "banner.end": "Fin de la partida: ¡alto el fuego!",
   "count.go": "¡YA!",
@@ -193,6 +198,8 @@
   "avatar.givre": "Escarcha",
   "event.signal_lost": "Señal perdida: {name}",
   "event.signal_back": "Señal recuperada: {name}",
+  "event.sync_wait": "Esperando reconexión: {name}",
+  "event.sync_skipped": "Resultados sin {name}",
   "event.hit": "{shooter} alcanza a {victim} (-{damage})",
   "event.respawn": "{name} vuelve al juego",
   "event.paused": "Partida en pausa",
@@ -403,6 +410,10 @@
     "¡Se acabó! ¡Alto el fuego!",
     "strong"
    ],
+   "sync": [
+    "¡Vuelve a conectar tu bláster!",
+    "strong"
+   ],
    "win-red": [
     "¡Victoria del equipo rojo! ¡Qué partidazo!",
     "strong"
@@ -447,6 +458,10 @@
    "name": [
     "¡{a}!",
     "lively"
+   ],
+   "sync": [
+    "¡{a}, vuelve a conectar tu bláster!",
+    "strong"
    ],
    "fall-1": [
     "¡{a} queda eliminado!",

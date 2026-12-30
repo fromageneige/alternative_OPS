@@ -80,6 +80,11 @@
   "phase.over": "mission terminée",
   "phase.setup": "préparation",
   "phase.closing": "débriefing, patiente",
+  "phase.sync": "synchronisation",
+  "btn.skip_sync": "Passer sans attendre",
+  "sync.title": "Reconnexion demandée",
+  "sync.help": "Reviens près de l'ordinateur et vérifie que ton blaster est allumé.",
+  "sync.left": "Palmarès sans toi dans {time}",
   "banner.goal": "Score atteint : cessez le feu !",
   "banner.end": "Fin de la partie : cessez le feu !",
   "count.go": "GO !",
@@ -194,6 +199,8 @@
   "avatar.givre": "Givre",
   "event.signal_lost": "Signal perdu : {name}",
   "event.signal_back": "Signal retrouvé : {name}",
+  "event.sync_wait": "Reconnexion demandée : {name}",
+  "event.sync_skipped": "Palmarès sans {name}",
   "event.hit": "{shooter} touche {victim} (-{damage})",
   "event.respawn": "{name} revient en jeu",
   "event.paused": "Partie en pause",
@@ -404,6 +411,10 @@
     "C'est terminé ! Cessez le feu !",
     "strong"
    ],
+   "sync": [
+    "Reconnecte ton blaster !",
+    "strong"
+   ],
    "win-red": [
     "Victoire de l'équipe rouge ! Quel match !",
     "strong"
@@ -448,6 +459,10 @@
    "name": [
     "{a} !",
     "lively"
+   ],
+   "sync": [
+    "{a}, reconnecte ton blaster !",
+    "strong"
    ],
    "fall-1": [
     "{a} est éliminé !",
