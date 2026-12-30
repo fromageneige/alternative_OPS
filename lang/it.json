@@ -123,6 +123,17 @@
   "signal.line": "Segnale {level} ({rssi} dBm)",
   "setup.blaster": "Blaster {address}",
   "setup.locked": "Le impostazioni dei giocatori sono bloccate durante la partita.",
+  "tab.ranking": "Classifica",
+  "rank.all": "Tutte le serate",
+  "rank.tonight": "Stasera",
+  "col.matches": "Partite",
+  "col.wins": "Vittorie",
+  "rank.count.one": "{n} partita registrata",
+  "rank.count.other": "{n} partite registrate",
+  "rank.empty": "Nessuna partita registrata per ora.",
+  "rank.note": "Qui compaiono solo i giocatori con un nome.",
+  "rank.delete_last": "Cancella l'ultima partita",
+  "live.out_of_range": "Fuori portata: {names}. Avvicinati!",
   "setup.remove": "Togli dalla partita",
   "setup.removed": "Tolto da questa partita",
   "card.removed": "Rimosso",
@@ -417,6 +428,10 @@
     "È finita! Cessate il fuoco!",
     "strong"
    ],
+   "lost": [
+    "Fuori portata! Avvicinati!",
+    "lively"
+   ],
    "bonus": [
     "Tempo bonus!",
     "strong"
@@ -468,6 +483,10 @@
   "per_name": {
    "name": [
     "{a}!",
+    "lively"
+   ],
+   "lost": [
+    "{a}, fuori portata! Avvicinati!",
     "lively"
    ],
    "sync": [

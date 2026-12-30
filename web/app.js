@@ -66,7 +66,7 @@ function setup(players,locked,live){
   $('#setup').replaceChildren(...players.map(p=>{
     const c=el('div','card panel');c.style.setProperty('--c',COL[p.team]);c.append(el('div','tag',t('setup.blaster',{address:p.address})));
     const field=(label,k,type)=>{const l=el('label','',t(label)),i=el('input');i.type=type;i.value=p[k];
-      if(k==='custom_name'){i.placeholder=p.name;i.maxLength=20}
+      if(k==='custom_name'){i.placeholder=p.name;i.maxLength=20;i.setAttribute('list','names')}
       i.onchange=()=>send({action:'player',address:p.address,[k==='custom_name'?'name':k]:i.value});l.append(i);c.append(l)};
     field('setup.name','custom_name','text');
     const l=el('label','',t('setup.team')),s=el('select');
@@ -94,6 +94,11 @@ function setup(players,locked,live){
       out.onclick=()=>{if(armed()){delete removing[p.address];send({action:'remove',address:p.address});return}
         removing[p.address]=Date.now();out.textContent=label();setTimeout(()=>out.textContent=label(),3100)};c.append(out)}
     return c}))}
+
+// ---- blaster hors de portee en pleine partie : une petite pastille, sans rien bloquer
+function lostPill(s){
+  const names=['play','pause','resume'].includes(s.phase)?s.players.filter(p=>p.in_match&&!p.connected&&!p.removed).map(p=>p.name):[];
+  $('#lost').hidden=!names.length;if(names.length)$('#lost').textContent=t('live.out_of_range',{names:names.join(', ')})}
 
 // ---- fin de partie : un blaster n'a pas rendu son etat, on demande de le reconnecter
 function syncScreen(sync){
@@ -164,6 +169,7 @@ async function tick(){
     $('#rows').replaceChildren(...rank.map((p,i)=>{const tr=el('tr');
       [i+1,p.name,p.kills,p.deaths,p.hits_given,p.hits_taken,p.shots,p.shots?Math.min(100,Math.round(100*p.hits_given/p.shots))+' %':'-']
         .forEach(v=>tr.append(el('td','',v)));tr.children[1].style.color=COL[p.team];return tr}));
+    await ranking(s);lostPill(s);
     setup(s.players,busy,['play','pause','resume'].includes(s.phase));
     director(s);
     result=s.result;$('#again').hidden=!result;

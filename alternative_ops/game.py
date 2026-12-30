@@ -12,6 +12,7 @@ import random
 import time
 
 from . import ble, media
+from .history import History
 from .audio import Sounds
 from .config import DEFAULT_NAME
 from .i18n import I18n
@@ -32,6 +33,7 @@ LIMITS = {"duration": (10, 3600), "pre_delay": (0, 60), "cd_max": (0, 255), "cd_
 
 class Player:
     def __init__(self) -> None:
+        self.lost_said = 0.0
         self.number = 1        # ordre d'arrivee, pour le nom par defaut "Joueur N"
         self.name = ""         # vide : nom par defaut, traduit
         self.hp_start = 20     # PV au depart ; 0 = valeur d'origine du blaster
@@ -48,6 +50,7 @@ class Player:
         self.reset()
 
     def reset(self) -> None:
+        self.lost_said = 0.0
         self.hp = None
         self.ammo = None
         self.deaths = 0
@@ -75,6 +78,8 @@ SYNC_REPEAT = 20        # la demande est redite a la voix
 
 
 MIN_LEFT = 10           # retirer du temps ne descend pas sous ces secondes
+LOST_GRACE = 3          # une coupure plus courte n'est pas annoncee
+LOST_REPEAT = 30        # pas deux annonces "hors de portee" plus rapprochees pour un joueur
 
 
 class GameBench(ble.Bench):
@@ -91,6 +96,8 @@ class GameBench(ble.Bench):
         self.lines: list[str] = []
         self.ending = False
         self.sync = None          # releve final en attente d'un blaster
+        self.history = History(data / ("history-demo.json" if isinstance(backend, ble.SimBackend)
+                                       else "history.json"))
         self.starting = False
         self.end_lock = asyncio.Lock()
         self.assets, self.data = assets, data
@@ -291,27 +298,50 @@ class GameBench(ble.Bench):
             self.spawn(self.resync(link, self.round))
 
     async def resync(self, link, rnd: dict) -> None:
-        """Liaison perdue en pleine partie : on se reconnecte puis on relit l'etat reel du blaster."""
+        """Liaison perdue en pleine partie : on se reconnecte puis on relit l'etat reel du blaster,
+        et on recommence tant que ce n'est pas fait (la liaison peut retomber aussitot)."""
         p = self.player(link)
         self.event("event.signal_lost", name=self.name(p))
+        self.spawn(self.warn_lost(link, rnd))
+        tried, failures = 0.0, 0
         try:
-            while self.in_round(link, rnd) and not link.connected:
-                if not await self.connect(link.address, tries=1):
-                    await asyncio.sleep(2.0)
-            if not self.in_round(link, rnd):
-                return
-            if rnd.get("paused"):
-                await self.send(link, b"\x3b\x00", "pause: empty magazine (3B)")
-            elif link.address in self.to_rearm:
-                self.to_rearm.discard(link.address)
-                await self.rearm(link)
-            await self.send(link, b"\x40", "resync")
-            await self.send(link, b"\x47", "resync")
-            self.event("event.signal_back", name=self.name(p))
-        except Exception as exc:  # noqa: BLE001
-            self.log("WARN", f"Resync: {exc!r}", link)
+            while self.in_round(link, rnd):
+                if not link.connected:
+                    # des qu'on l'entend a nouveau ; sinon un essai de temps en temps, le scan
+                    # restant libre entre deux pour l'entendre revenir
+                    if time.time() - link.adv_seen < 4 or time.time() - tried > 10:
+                        if not await self.connect(link.address, tries=1):
+                            await asyncio.sleep(1.0)
+                        tried = time.time()
+                    else:
+                        await asyncio.sleep(0.5)
+                    continue
+                try:
+                    if rnd.get("paused"):
+                        await self.send(link, b"\x3b\x00", "pause: empty magazine (3B)")
+                    elif link.address in self.to_rearm:
+                        await self.rearm(link)
+                        self.to_rearm.discard(link.address)
+                    await self.send(link, b"\x40", "resync")
+                    await self.send(link, b"\x47", "resync")
+                    self.event("event.signal_back", name=self.name(p))
+                    return
+                except Exception as exc:  # noqa: BLE001
+                    self.log("WARN", f"Resync: {exc!r}", link)
+                    failures += 1
+                    if failures % 3 == 0:          # liaison fantome : on la coupe pour repartir de zero
+                        await self.disconnect(link.address, expected=False)
+                    await asyncio.sleep(1.0)
         finally:
             self.resyncing.discard(link.address)
+
+    async def warn_lost(self, link, rnd: dict) -> None:
+        await asyncio.sleep(LOST_GRACE)
+        p = self.player(link)
+        if link.connected or not self.in_round(link, rnd) or time.time() - p.lost_said < LOST_REPEAT:
+            return
+        p.lost_said = time.time()
+        self.cue(["fx-beep", *self.sentence(f"lost-{slug(p.name)}", [self.voice_name(link), "lost"])])
 
     # ---- ce que disent les blasters pendant la partie
     def _on_rx(self, link, d: bytes) -> None:
@@ -798,6 +828,13 @@ class GameBench(ble.Bench):
                          "precision": min(100, round(100 * p.hits_given / p.shots)) if p.shots else None})
         rnd["result"] = {"id": int(rnd["start"] * 1000), "title": title, "rows": rows, "voice": voice,
                          "score": table}
+        if any(p.shots or p.hits_given for _, p in ordered):     # une manche sans un tir ne compte pas
+            try:
+                self.history.add(rnd["start"], title["key"] == "result.draw",
+                                 [{"name": p.name, "kills": p.kills, "deaths": p.deaths, "given": p.hits_given,
+                                   "shots": p.shots, "win": lk in winners} for lk, p in ordered])
+            except OSError as exc:
+                self.log("WARN", f"History: {exc!r}")
 
     # ---- depart
     async def setup_link(self, link, p) -> None:
@@ -981,6 +1018,10 @@ class GameBench(ble.Bench):
             self.round["end"] = min(self.round["end"], time.time())
             self.round["paused"] = None
             await self.finish(self.blasters())
+        elif action == "forget_match":
+            self.history.remove_last()
+        elif action == "forget_player":
+            self.history.forget(str(c.get("name", "")))
         elif action == "time":
             self.add_time(max(-600, min(600, int(c.get("seconds", 0)))))
         elif action == "remove" and c.get("address") in self.links:
@@ -1096,6 +1137,7 @@ class GameBench(ble.Bench):
             "voicegen": self.studio.progress(),
             "players": [self.player_state(lk, now) for lk in sorted(self.blasters(), key=lambda x: x.slot)],
             "feed": self.feed, "message": self.message, "address": self.address,
+            "history": self.history.version, "names": self.history.names(),
             "sync": {"left": max(0, int(self.sync["until"] - now + 0.99)),
                      "players": [{"name": self.name(self.player(lk)), "team": lk.team}
                                  for lk in self.sync["missing"]]} if self.sync else None,

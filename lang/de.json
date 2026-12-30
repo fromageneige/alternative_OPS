@@ -123,6 +123,17 @@
   "signal.line": "Signal {level} ({rssi} dBm)",
   "setup.blaster": "Blaster {address}",
   "setup.locked": "Die Spielereinstellungen sind während des Spiels gesperrt.",
+  "tab.ranking": "Rangliste",
+  "rank.all": "Alle Abende",
+  "rank.tonight": "Heute Abend",
+  "col.matches": "Runden",
+  "col.wins": "Siege",
+  "rank.count.one": "{n} Runde gespeichert",
+  "rank.count.other": "{n} Runden gespeichert",
+  "rank.empty": "Noch keine Runde gespeichert.",
+  "rank.note": "Hier erscheinen nur Spieler mit Namen.",
+  "rank.delete_last": "Letzte Runde löschen",
+  "live.out_of_range": "Außer Reichweite: {names}. Komm näher!",
   "setup.remove": "Aus der Runde nehmen",
   "setup.removed": "Aus dieser Runde genommen",
   "card.removed": "Raus",
@@ -417,6 +428,10 @@
     "Schluss! Feuer einstellen!",
     "strong"
    ],
+   "lost": [
+    "Außer Reichweite! Komm näher!",
+    "lively"
+   ],
    "bonus": [
     "Bonuszeit!",
     "strong"
@@ -468,6 +483,10 @@
   "per_name": {
    "name": [
     "{a}!",
+    "lively"
+   ],
+   "lost": [
+    "{a}, außer Reichweite! Komm näher!",
     "lively"
    ],
    "sync": [

@@ -17,7 +17,7 @@ REMOTE_ACTIONS = ("scan", "connect", "start", "pause", "resume", "stop", "time",
 PAGES = {"/": ("index.html", "text/html"), "/tv": ("index.html", "text/html"),
          "/style.css": ("style.css", "text/css"),
          **{f"/{n}.js": (f"{n}.js", "text/javascript")
-            for n in ("i18n", "common", "results", "sound", "scenery", "zoom", "app")}}
+            for n in ("i18n", "common", "results", "sound", "scenery", "zoom", "ranking", "app")}}
 
 
 class Server(ThreadingHTTPServer):
@@ -90,6 +90,8 @@ def make_server(bench: GameBench, loop: asyncio.AbstractEventLoop, host: str, po
                 if not local:
                     snap["log"] = []
                 self.send_json(snap)
+            elif path == "/ranking":
+                self.send_json(bench.history.summary())
             elif path == "/i18n":
                 pack = bench.i18n.pack(query.get("lang"))
                 self.send_json({"meta": pack["meta"], "text": pack["text"]})

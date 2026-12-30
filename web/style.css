@@ -83,6 +83,9 @@ label{display:block;color:var(--dim);font-size:13px;margin-top:10px;letter-spaci
 #vv,#mv,#vol{text-align:center;color:var(--cyan);white-space:nowrap}
 .specs{font-size:13px;color:var(--cyan);margin:6px 4px 0}
 #bonus{display:flex;gap:8px;margin-right:12px}#bonus[hidden]{display:none}#bonus button{white-space:nowrap}
+#lost{position:fixed;left:14px;bottom:14px;z-index:5;max-width:min(440px,80vw);padding:8px 14px;border-left:4px solid var(--warn);background:#0b1220ee;color:var(--warn);font-weight:700;letter-spacing:1px;pointer-events:none}
+#lost[hidden]{display:none}.rankbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.rankbar button.on{border-color:var(--warn);color:var(--warn)}#rankcount{color:var(--dim)}
+#ranking td button{padding:2px 10px}body.view .admin{display:none}
 #sync{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;padding:16px;background:#05080fe6;text-align:center}
 #sync[hidden]{display:none}#sync .box{max-width:900px}#sync h2{margin:0;font-size:clamp(28px,5vw,56px);letter-spacing:5px;text-transform:uppercase;color:var(--warn)}
 #sync ul{list-style:none;margin:22px 0;padding:0}#sync li{font-size:clamp(30px,6vw,72px);font-weight:700;letter-spacing:3px;color:var(--c)}

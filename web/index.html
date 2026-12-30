@@ -9,6 +9,7 @@
 <div class="actions"><div class="main"><button class="go" data-a="start" data-i18n="btn.start"></button><button id="pause" data-a="pause" disabled data-i18n="btn.pause"></button><button class="stop" data-a="stop" data-i18n="btn.stop"></button></div>
 <div class="tools"><span id="bonus" hidden><button data-time="-60">&minus;1 min</button><button data-time="30">+30 s</button><button data-time="60">+1 min</button></span><button data-a="scan" data-i18n="btn.scan"></button><button data-a="connect" data-i18n="btn.connect"></button><button data-a="unstick" data-i18n="btn.unstick"></button></div></div></header>
 <nav><button data-t="live" class="on" data-i18n="tab.live"></button><button data-t="stats" data-i18n="tab.stats"></button>
+<button data-t="ranking" data-i18n="tab.ranking"></button>
 <button data-t="players" data-i18n="tab.players"></button><button data-t="opts" data-i18n="tab.settings"></button>
 <button data-t="journal" data-i18n="tab.journal"></button><button id="opt" data-i18n="btn.sound_screen"></button>
 <div id="menu" hidden>
@@ -21,7 +22,11 @@
 <section id="live"><div id="hold" hidden><span data-i18n="live.paused"></span><small data-i18n="live.press_resume"></small></div><div id="board" class="board" hidden></div><div id="mvp"></div><button id="again" hidden data-i18n="live.show_results"></button><div class="grid" id="cards"></div><div id="feed"></div></section>
 <section id="stats" hidden><table><thead><tr><th>#</th><th data-i18n="col.player"></th><th data-i18n="col.kills"></th><th data-i18n="col.deaths"></th>
 <th data-i18n="col.given"></th><th data-i18n="col.taken"></th><th data-i18n="col.shots"></th><th data-i18n="col.precision"></th></tr></thead><tbody id="rows"></tbody></table></section>
-<section id="players" hidden><p id="locked" class="hint" data-i18n="setup.locked" hidden></p>
+<section id="ranking" hidden><div class="rankbar"><button data-rank="all" class="on" data-i18n="rank.all"></button><button data-rank="tonight" data-i18n="rank.tonight"></button><span id="rankcount"></span></div>
+<table><thead><tr><th>#</th><th data-i18n="col.player"></th><th data-i18n="col.matches"></th><th data-i18n="col.wins"></th><th data-i18n="col.kills"></th><th data-i18n="col.deaths"></th>
+<th data-i18n="col.precision"></th><th class="admin"></th></tr></thead><tbody id="rankrows"></tbody></table>
+<p class="hint" data-i18n="rank.note"></p><button id="forgetlast" class="admin" data-i18n="rank.delete_last"></button></section>
+<section id="players" hidden><datalist id="names"></datalist><p id="locked" class="hint" data-i18n="setup.locked" hidden></p>
 <div class="grid" id="setup"></div></section>
 <section id="opts" hidden><div class="settings">
 <div class="panel" style="--c:#19d3ff"><h3 data-i18n="set.language_title"></h3>
@@ -51,6 +56,7 @@
 </div></div></section>
 <section id="journal" hidden><pre id="log" style="white-space:pre-wrap;font-size:13px"></pre></section>
 </main>
+<div id="lost" hidden></div>
 <div id="count" hidden></div>
 <div id="sync" hidden><div class="box"><h2 data-i18n="sync.title"></h2><ul id="syncwho"></ul><p data-i18n="sync.help"></p><p id="syncleft"></p><button data-a="skip_sync" data-i18n="btn.skip_sync"></button></div></div>
 <div id="end" hidden></div>
@@ -62,5 +68,6 @@
 <script src="/sound.js"></script>
 <script src="/scenery.js"></script>
 <script src="/zoom.js"></script>
+<script src="/ranking.js"></script>
 <script src="/app.js"></script>
 </body></html>

@@ -19,6 +19,8 @@ l'ordinateur, la TV et les téléphones, avec un commentateur de combat.
 - **Écran de suivi** : PV, vies, munitions, éliminations, précision, batterie et signal.
 - **Zooms automatiques** sur un joueur quand il se passe quelque chose.
 - **Écran de victoire** avec le classement, les statistiques et des badges.
+- **Classement entre soirées** : victoires, éliminations et précision de chaque prénom.
+- **En cours de partie** : pause, temps bonus, retrait d'un joueur, alerte « hors de portée ».
 - **Commentateur** avec des voix créées par IA, prénoms compris.
 - **5 langues** pour l'interface et les voix : français, anglais, espagnol, allemand, italien.
 - **TV et téléphones** sur le même Wi-Fi, sans rien installer.
@@ -67,7 +69,7 @@ Pour la TV et les téléphones, taper l'adresse affichée dans la fenêtre noire
 
 ## État du projet
 
-Version **0.1.1** ([journal des versions](CHANGELOG.md)). **Joué en réel avec 4 blasters : 3 AlphaPoint
+Version **0.2.0** ([journal des versions](CHANGELOG.md)). **Joué en réel avec 4 blasters : 3 AlphaPoint
 et 1 DeltaBurst.** Restent à confirmer : la création des voix dans chaque langue, l'affichage sur
 TV, et ce qui se passe quand un blaster sort de la portée Bluetooth.
 

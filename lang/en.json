@@ -130,6 +130,17 @@
   "signal.line": "Signal {level} ({rssi} dBm)",
   "setup.blaster": "Blaster {address}",
   "setup.locked": "Player settings are locked during a match.",
+  "tab.ranking": "Rankings",
+  "rank.all": "All evenings",
+  "rank.tonight": "Tonight",
+  "col.matches": "Matches",
+  "col.wins": "Wins",
+  "rank.count.one": "{n} match recorded",
+  "rank.count.other": "{n} matches recorded",
+  "rank.empty": "No match recorded yet.",
+  "rank.note": "Only players with a name appear here.",
+  "rank.delete_last": "Delete last match",
+  "live.out_of_range": "Out of range: {names}. Come closer!",
   "setup.remove": "Remove from match",
   "setup.removed": "Removed from this match",
   "card.removed": "Removed",
@@ -424,6 +435,10 @@
     "It's over! Cease fire!",
     "strong"
    ],
+   "lost": [
+    "Out of range! Come closer!",
+    "lively"
+   ],
    "bonus": [
     "Bonus time!",
     "strong"
@@ -475,6 +490,10 @@
   "per_name": {
    "name": [
     "{a}!",
+    "lively"
+   ],
+   "lost": [
+    "{a}, out of range! Come closer!",
     "lively"
    ],
    "sync": [

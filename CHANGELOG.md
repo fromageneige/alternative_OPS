@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 - 2026-12-30
 
 ### Fixed
 
 - The screen could stay on 0:00 for up to two minutes at the end of a match, with no explanation.
 - Starting a match with a missing blaster took up to two minutes.
+- A blaster that lost the link again just as it came back was never reconnected.
 - Pressing Stop after a match no longer starts the closing sequence again (the button is now greyed
   out when no match is running).
 - Player settings (name, team, avatar, health and so on) are now locked while a match is running:
@@ -13,6 +14,9 @@
 
 ### Added
 
+- A rankings page: matches, wins, eliminations, deaths and accuracy of every named player, for all
+  evenings or for tonight. Names are remembered and suggested in the Players tab.
+- A small "out of range" notice and a voice call during the match when a blaster loses the link.
 - Time can be added or removed while a match is running (-1 min, +30 s, +1 min). Bonus time and pauses
   together are limited to about 10 minutes per match.
 - A player can be removed during a match (Players tab): their blaster is stopped and they are left off
@@ -26,7 +30,7 @@
 ### Changed
 
 - The guide and the on-screen messages explain how to switch a blaster on in Bluetooth mode (hold
-  the trigger while pressing power). The messages will be in the next build.
+  the trigger while pressing power).
 
 ## 0.1.1 - 2026-12-28
 

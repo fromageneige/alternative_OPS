@@ -7,6 +7,28 @@
 To be found by the program, a blaster must be in Bluetooth mode: **hold the trigger while pressing
 the power button**. A match needs at least 2 blasters, on different sides.
 
+## During a match
+
+- **Time**: the -1 min, +30 s and +1 min buttons next to Pause. Bonus time and pauses together are
+  limited to about 10 minutes per match; removing time stops at 10 seconds left.
+- **Removing a player**: **Players** tab (on the PC), "Remove from match", pressed twice. Their
+  blaster is told the match is over, they are left off the victory screen and play again in the next
+  match. Their team keeps its points. If only one side is left, the match ends.
+- **Out of range**: a small notice and a voice call; the program reconnects the blaster as soon as
+  it comes back.
+- **Player settings**: locked until the match is over.
+
+## End of a match
+
+If a blaster does not answer, a "Please reconnect" screen names its player. The victory screen
+follows as soon as it is back, otherwise after 60 seconds, or with "Show results now".
+
+## Rankings
+
+The **Rankings** tab adds up the matches of players who have a name, for all evenings or for tonight
+(an evening lasts until 6 am). Names already used are suggested in the Players tab. On the PC you
+can delete the last match (a false start) or a name. A match without a single shot is not recorded.
+
 ## Language and voices
 
 **Settings** tab, "Language and voice" panel (on the PC):
@@ -27,7 +49,8 @@ keep the blaster's own value.
 ## Your own files
 
 The `data/` folder is created on first launch (with the built program, next to
-`alternative_OPS.exe`). It holds your settings, logs and voices: do not publish it.
+`alternative_OPS.exe`). It holds your settings, logs, voices and rankings (`history.json`): do not publish it.
+When you change version, copy this folder next to the new program.
 
 | Location | Effect |
 |---|---|

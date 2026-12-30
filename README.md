@@ -19,6 +19,8 @@ computer, the TV and phones, with a combat announcer.
 - **Live screen**: health, lives, ammo, eliminations, accuracy, battery and signal.
 - **Automatic close-ups** on a player when something happens.
 - **Victory screen** with ranking, statistics and badges.
+- **Rankings across evenings**: wins, eliminations and accuracy for every name.
+- **During a match**: pause, bonus time, remove a player, "out of range" notice.
 - **Announcer** with AI-generated voices, player names included.
 - **5 languages** for the screens and voices: English, French, Spanish, German, Italian.
 - **TV and phones** on the same Wi-Fi, nothing to install.
@@ -66,7 +68,7 @@ launch, allow access on private networks if Windows asks.
 
 ## Project status
 
-Version **0.1.1** ([changelog](CHANGELOG.md)). **Played for real with 4 blasters: 3 AlphaPoint and
+Version **0.2.0** ([changelog](CHANGELOG.md)). **Played for real with 4 blasters: 3 AlphaPoint and
 1 DeltaBurst.** Still to be confirmed: voice creation in every language, the TV display, and what
 happens when a blaster goes out of Bluetooth range.
 

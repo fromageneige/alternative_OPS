@@ -123,6 +123,17 @@
   "signal.line": "Señal {level} ({rssi} dBm)",
   "setup.blaster": "Bláster {address}",
   "setup.locked": "Los ajustes de los jugadores están bloqueados durante la partida.",
+  "tab.ranking": "Clasificación",
+  "rank.all": "Todas las veladas",
+  "rank.tonight": "Esta noche",
+  "col.matches": "Partidas",
+  "col.wins": "Victorias",
+  "rank.count.one": "{n} partida guardada",
+  "rank.count.other": "{n} partidas guardadas",
+  "rank.empty": "Todavía no hay partidas guardadas.",
+  "rank.note": "Aquí solo aparecen los jugadores con nombre.",
+  "rank.delete_last": "Borrar la última partida",
+  "live.out_of_range": "Fuera de alcance: {names}. ¡Acércate!",
   "setup.remove": "Quitar de la partida",
   "setup.removed": "Fuera de esta partida",
   "card.removed": "Retirado",
@@ -417,6 +428,10 @@
     "¡Se acabó! ¡Alto el fuego!",
     "strong"
    ],
+   "lost": [
+    "¡Fuera de alcance! ¡Acércate!",
+    "lively"
+   ],
    "bonus": [
     "¡Tiempo extra!",
     "strong"
@@ -468,6 +483,10 @@
   "per_name": {
    "name": [
     "¡{a}!",
+    "lively"
+   ],
+   "lost": [
+    "¡{a}, fuera de alcance! ¡Acércate!",
     "lively"
    ],
    "sync": [
