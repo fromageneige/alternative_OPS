@@ -2,10 +2,12 @@
 
 ## 0.2.0 - 2026-12-30
 
+The new features of this version have been tested with the simulator only, not yet with real blasters.
+
 ### Fixed
 
 - The screen could stay on 0:00 for up to two minutes at the end of a match, with no explanation.
-- Starting a match with a missing blaster took up to two minutes.
+- Starting a match with a missing blaster took up to two minutes; it is now much quicker.
 - A blaster that lost the link again just as it came back was never reconnected.
 - Pressing Stop after a match no longer starts the closing sequence again (the button is now greyed
   out when no match is running).
