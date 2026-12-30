@@ -25,8 +25,8 @@ follows as soon as it is back, otherwise after 60 seconds, or with "Show results
 
 ## Rankings
 
-The **Rankings** tab adds up the matches of players who have a name, for all evenings or for tonight
-(an evening lasts until 6 am). Names already used are suggested in the Players tab. On the PC you
+The **Rankings** tab adds up the matches of players who have a name, for all sessions or for this session
+(a session groups the matches of one day, until 6 am the next morning). Names already used are suggested in the Players tab. On the PC you
 can delete the last match (a false start) or a name. A match without a single shot is not recorded.
 
 ## Language and voices

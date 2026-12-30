@@ -19,7 +19,7 @@ l'ordinateur, la TV et les téléphones, avec un commentateur de combat.
 - **Écran de suivi** : PV, vies, munitions, éliminations, précision, batterie et signal.
 - **Zooms automatiques** sur un joueur quand il se passe quelque chose.
 - **Écran de victoire** avec le classement, les statistiques et des badges.
-- **Classement entre soirées** : victoires, éliminations et précision de chaque prénom.
+- **Classement entre sessions** : victoires, éliminations et précision de chaque prénom.
 - **En cours de partie** : pause, temps bonus, retrait d'un joueur, alerte « hors de portée ».
 - **Commentateur** avec des voix créées par IA, prénoms compris.
 - **5 langues** pour l'interface et les voix : français, anglais, espagnol, allemand, italien.

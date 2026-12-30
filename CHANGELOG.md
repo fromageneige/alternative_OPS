@@ -15,7 +15,7 @@
 ### Added
 
 - A rankings page: matches, wins, eliminations, deaths and accuracy of every named player, for all
-  evenings or for tonight. Names are remembered and suggested in the Players tab.
+  sessions or for this session. Names are remembered and suggested in the Players tab.
 - A small "out of range" notice and a voice call during the match when a blaster loses the link.
 - Time can be added or removed while a match is running (-1 min, +30 s, +1 min). Bonus time and pauses
   together are limited to about 10 minutes per match.

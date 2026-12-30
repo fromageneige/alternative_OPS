@@ -1,4 +1,4 @@
-// Classement d'une soiree a l'autre
+// Classement d'une session a l'autre
 let rankView='all',rankData=null,rankVersion=-1,rankLang='',rankArmed={};
 // suppression en deux appuis
 function twice(key,button,label,action){

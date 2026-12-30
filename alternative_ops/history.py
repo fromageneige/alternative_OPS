@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Classement d'une soiree a l'autre : les parties des joueurs qui ont un prenom (data/history.json)."""
+"""Classement d'une session a l'autre : les parties des joueurs qui ont un prenom (data/history.json)."""
 from __future__ import annotations
 
 import json
 import time
 from pathlib import Path
 
-DAY_SHIFT = 6 * 3600        # une soiree qui depasse minuit reste la meme soiree
+DAY_SHIFT = 6 * 3600        # une session qui depasse minuit reste la meme session
 
 
 def day_of(stamp: float) -> str:

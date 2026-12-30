@@ -19,7 +19,7 @@ computer, the TV and phones, with a combat announcer.
 - **Live screen**: health, lives, ammo, eliminations, accuracy, battery and signal.
 - **Automatic close-ups** on a player when something happens.
 - **Victory screen** with ranking, statistics and badges.
-- **Rankings across evenings**: wins, eliminations and accuracy for every name.
+- **Rankings across sessions**: wins, eliminations and accuracy for every name.
 - **During a match**: pause, bonus time, remove a player, "out of range" notice.
 - **Announcer** with AI-generated voices, player names included.
 - **5 languages** for the screens and voices: English, French, Spanish, German, Italian.

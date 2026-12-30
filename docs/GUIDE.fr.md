@@ -27,7 +27,8 @@ qu'il revient, sinon au bout de 60 secondes, ou avec « Passer sans attendre ».
 ## Classement
 
 L'onglet **Classement** additionne les parties des joueurs qui ont un prénom, pour toutes les
-soirées ou pour ce soir (une soirée va jusqu'à 6 h du matin). Les prénoms déjà utilisés sont
+sessions ou pour la session en cours (une session regroupe les parties d'une journée, jusqu'à 6 h le
+lendemain matin). Les prénoms déjà utilisés sont
 proposés dans l'onglet Joueurs. Sur le PC, on peut supprimer la dernière partie (un essai raté) ou
 un prénom. Une partie sans aucun tir n'est pas enregistrée.
 
