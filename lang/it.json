@@ -201,6 +201,8 @@
   "avatar.givre": "Brina",
   "event.signal_lost": "Segnale perso: {name}",
   "event.signal_back": "Segnale ritrovato: {name}",
+  "event.time_added": "Tempo bonus: +{s} s",
+  "event.time_removed": "Tempo tolto: {s} s",
   "event.removed": "{name} lascia la partita",
   "event.sync_wait": "In attesa di riconnessione: {name}",
   "event.sync_skipped": "Classifica senza {name}",
@@ -221,6 +223,7 @@
   "event.voices_ready": "Voci pronte",
   "event.voices_failed": "Voci non create (Internet?): vedi Impostazioni",
   "msg.no_opponent": "Partita non avviata: servono almeno 2 giocatori collegati in schieramenti diversi (accendi un 2° blaster o cambia squadra in Giocatori).",
+  "msg.time_limit": "Tempo massimo raggiunto per questa partita.",
   "msg.no_blaster": "Nessun blaster trovato: accendili (tieni premuto il grilletto mentre premi power) e avvia la ricerca.",
   "msg.launch_failed": "Avvio non riuscito: vedi la scheda Registro.",
   "msg.started_without": "Partita avviata SENZA: {names} (vedi Registro).",
@@ -412,6 +415,10 @@
    ],
    "end": [
     "È finita! Cessate il fuoco!",
+    "strong"
+   ],
+   "bonus": [
+    "Tempo bonus!",
     "strong"
    ],
    "sync": [

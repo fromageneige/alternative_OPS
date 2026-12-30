@@ -74,6 +74,9 @@ SYNC_WAIT = 60          # secondes laissees a un blaster pour revenir avant le p
 SYNC_REPEAT = 20        # la demande est redite a la voix
 
 
+MIN_LEFT = 10           # retirer du temps ne descend pas sous ces secondes
+
+
 class GameBench(ble.Bench):
     """Ajoute au moteur Bluetooth le suivi de la partie (blasters connectes toute la manche)."""
 
@@ -565,6 +568,32 @@ class GameBench(ble.Bench):
             rnd["over"] = True
             self.spawn(self.end_early(rnd, "event.last_side"))
 
+    # ---- temps ajoute ou retire en pleine partie
+    def add_time(self, seconds: int) -> None:
+        rnd = self.round
+        if not self.running() or rnd.get("over") or time.time() < rnd["start"]:
+            return
+        now, hold = time.time(), rnd.get("paused")
+        left = hold["left"] if hold else rnd["end"] - now
+        if seconds > 0:
+            # le blaster a recu la duree + PAUSE_MARGIN : au-dela, il s'arreterait tout seul
+            room = rnd["start"] + rnd["params"].duration + PAUSE_MARGIN - 30 - now
+            new = max(left, min(left + seconds, room))
+        else:
+            new = max(min(left, MIN_LEFT), left + seconds)
+        change = round(new - left)
+        if not change:
+            if seconds > 0:
+                self.tell("msg.time_limit")
+            return
+        if hold:
+            hold["left"] = new
+        else:
+            rnd["end"] = now + new
+        self.event("event.time_added" if change > 0 else "event.time_removed", "down", s=abs(change))
+        if change > 0:
+            self.cue(["fx-beep", "bonus"])
+
     # ---- retrait d'un joueur en pleine partie
     async def remove_player(self, link) -> None:
         """Sort un joueur de la manche : son blaster est arrete et il n'apparait pas au palmares.
@@ -952,6 +981,8 @@ class GameBench(ble.Bench):
             self.round["end"] = min(self.round["end"], time.time())
             self.round["paused"] = None
             await self.finish(self.blasters())
+        elif action == "time":
+            self.add_time(max(-600, min(600, int(c.get("seconds", 0)))))
         elif action == "remove" and c.get("address") in self.links:
             await self.remove_player(self.links[c["address"]])
         elif action == "skip_sync":

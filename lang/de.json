@@ -201,6 +201,8 @@
   "avatar.givre": "Frost",
   "event.signal_lost": "Signal verloren: {name}",
   "event.signal_back": "Signal wieder da: {name}",
+  "event.time_added": "Bonuszeit: +{s} s",
+  "event.time_removed": "Zeit abgezogen: {s} s",
   "event.removed": "{name} verlässt die Runde",
   "event.sync_wait": "Warten auf Verbindung: {name}",
   "event.sync_skipped": "Ergebnis ohne {name}",
@@ -221,6 +223,7 @@
   "event.voices_ready": "Stimmen fertig",
   "event.voices_failed": "Stimmen nicht erzeugt (Internet?): siehe Einstellungen",
   "msg.no_opponent": "Spiel nicht gestartet: Es braucht mindestens 2 verbundene Spieler auf verschiedenen Seiten (2. Blaster einschalten oder unter Spieler das Team ändern).",
+  "msg.time_limit": "Höchstzeit für diese Runde erreicht.",
   "msg.no_blaster": "Kein Blaster gefunden: einschalten (Abzug halten und Power drücken) und suchen.",
   "msg.launch_failed": "Start fehlgeschlagen: siehe Protokoll.",
   "msg.started_without": "Spiel OHNE {names} gestartet (siehe Protokoll).",
@@ -412,6 +415,10 @@
    ],
    "end": [
     "Schluss! Feuer einstellen!",
+    "strong"
+   ],
+   "bonus": [
+    "Bonuszeit!",
     "strong"
    ],
    "sync": [

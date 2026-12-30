@@ -202,6 +202,8 @@
   "avatar.givre": "Givre",
   "event.signal_lost": "Signal perdu : {name}",
   "event.signal_back": "Signal retrouvé : {name}",
+  "event.time_added": "Temps bonus : +{s} s",
+  "event.time_removed": "Temps retiré : {s} s",
   "event.removed": "{name} quitte la partie",
   "event.sync_wait": "Reconnexion demandée : {name}",
   "event.sync_skipped": "Palmarès sans {name}",
@@ -222,6 +224,7 @@
   "event.voices_ready": "Voix prêtes",
   "event.voices_failed": "Voix non créées (Internet ?) : voir Réglages",
   "msg.no_opponent": "Partie non lancée : il faut au moins 2 joueurs connectés dans des camps différents (allume un 2e blaster ou change d'équipe dans Joueurs).",
+  "msg.time_limit": "Temps maximum atteint pour cette partie.",
   "msg.no_blaster": "Aucun blaster détecté : allume-les (gâchette maintenue en appuyant sur power) et lance le scan.",
   "msg.launch_failed": "Le lancement a échoué : voir l'onglet Journal.",
   "msg.started_without": "Partie lancée SANS : {names} (voir l'onglet Journal).",
@@ -413,6 +416,10 @@
    ],
    "end": [
     "C'est terminé ! Cessez le feu !",
+    "strong"
+   ],
+   "bonus": [
+    "Temps bonus !",
     "strong"
    ],
    "sync": [

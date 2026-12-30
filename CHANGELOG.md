@@ -13,6 +13,8 @@
 
 ### Added
 
+- Time can be added or removed while a match is running (-1 min, +30 s, +1 min). Bonus time and pauses
+  together are limited to about 10 minutes per match.
 - A player can be removed during a match (Players tab): their blaster is stopped and they are left off
   the victory screen. They are back for the next match.
 - At the end of a match, if a blaster is not in sync, the screen and the announcer ask that player to

@@ -208,6 +208,8 @@
   "avatar.givre": "Frost",
   "event.signal_lost": "Signal lost: {name}",
   "event.signal_back": "Signal back: {name}",
+  "event.time_added": "Bonus time: +{s} s",
+  "event.time_removed": "Time removed: {s} s",
   "event.removed": "{name} left the match",
   "event.sync_wait": "Waiting to reconnect: {name}",
   "event.sync_skipped": "Results without {name}",
@@ -228,6 +230,7 @@
   "event.voices_ready": "Voices ready",
   "event.voices_failed": "Voices not created (Internet?): see Settings",
   "msg.no_opponent": "Game not started: you need at least 2 connected players on different sides (switch on a 2nd blaster or change teams in Players).",
+  "msg.time_limit": "Maximum time reached for this match.",
   "msg.no_blaster": "No blaster found: switch them on (hold the trigger while pressing power) and scan.",
   "msg.launch_failed": "Launch failed: see the Log tab.",
   "msg.started_without": "Game started WITHOUT: {names} (see the Log tab).",
@@ -419,6 +422,10 @@
    ],
    "end": [
     "It's over! Cease fire!",
+    "strong"
+   ],
+   "bonus": [
+    "Bonus time!",
     "strong"
    ],
    "sync": [

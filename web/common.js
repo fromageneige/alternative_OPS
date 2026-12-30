@@ -8,6 +8,7 @@ let armed=0;
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
   if(b.dataset.a==='stop'&&Date.now()-armed>3000){armed=Date.now();b.textContent=t('btn.confirm');setTimeout(()=>b.textContent=t('btn.stop'),3000);return}
   armed=0;if(b.dataset.a==='stop')b.textContent=t('btn.stop');send({action:b.dataset.a})});
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>send({action:'time',seconds:+b.dataset.time}));
 function tab(b){document.querySelectorAll('nav button[data-t]').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.t)}
 document.querySelectorAll('nav button[data-t]').forEach(b=>b.onclick=()=>{showMenu(false);tab(b)});

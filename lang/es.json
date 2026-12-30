@@ -201,6 +201,8 @@
   "avatar.givre": "Escarcha",
   "event.signal_lost": "Señal perdida: {name}",
   "event.signal_back": "Señal recuperada: {name}",
+  "event.time_added": "Tiempo extra: +{s} s",
+  "event.time_removed": "Tiempo restado: {s} s",
   "event.removed": "{name} sale de la partida",
   "event.sync_wait": "Esperando reconexión: {name}",
   "event.sync_skipped": "Resultados sin {name}",
@@ -221,6 +223,7 @@
   "event.voices_ready": "Voces listas",
   "event.voices_failed": "Voces no creadas (¿Internet?): ver Ajustes",
   "msg.no_opponent": "Partida no iniciada: hacen falta al menos 2 jugadores conectados en bandos distintos (enciende otro bláster o cambia de equipo en Jugadores).",
+  "msg.time_limit": "Tiempo máximo alcanzado en esta partida.",
   "msg.no_blaster": "No se detecta ningún bláster: enciéndelos (mantén el gatillo mientras pulsas power) y busca.",
   "msg.launch_failed": "No se pudo empezar: mira la pestaña Registro.",
   "msg.started_without": "Partida iniciada SIN: {names} (mira el Registro).",
@@ -412,6 +415,10 @@
    ],
    "end": [
     "¡Se acabó! ¡Alto el fuego!",
+    "strong"
+   ],
+   "bonus": [
+    "¡Tiempo extra!",
     "strong"
    ],
    "sync": [

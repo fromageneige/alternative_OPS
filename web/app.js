@@ -148,7 +148,7 @@ async function tick(){
     $('#hold').hidden=s.phase!=='pause';
     if((prev==='countdown'||prev==='resume')&&s.phase==='play')goUntil=Date.now()+1200;prev=s.phase;
     const go=Date.now()<goUntil,cnt=$('#count'),n=s.phase==='countdown'?s.left:s.resume_in;cnt.hidden=!(go||n>0);cnt.textContent=go?t('count.go'):n;
-    const busy=['play','pause','resume','countdown','setup','closing','sync'].includes(s.phase),onStart=document.activeElement===$('[data-a=start]');$('[data-a=start]').disabled=busy;$('[data-a=stop]').disabled=['idle','over','sync'].includes(s.phase);syncScreen(s.sync);
+    const busy=['play','pause','resume','countdown','setup','closing','sync'].includes(s.phase),onStart=document.activeElement===$('[data-a=start]');$('[data-a=start]').disabled=busy;$('[data-a=stop]').disabled=['idle','over','sync'].includes(s.phase);syncScreen(s.sync);$('#bonus').hidden=!['play','pause','resume'].includes(s.phase);
     if(busy&&onStart&&document.body.classList.contains('view'))$('[data-a=stop]').focus();$('[data-a=unstick]').disabled=busy;
     $('#log').textContent=s.log.join('\n');
     $('#cards').replaceChildren(...s.players.map(p=>card(p)));

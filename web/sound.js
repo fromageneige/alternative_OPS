@@ -60,6 +60,7 @@ function announce(s){
   // fin de partie (chrono, score atteint ou bouton Arreter) : annonce immediate, le palmares suit
   if(['play','pause','resume'].includes(prev)&&(s.phase==='closing'||s.phase==='sync'||s.phase==='over')){sayNow(['end']);
     banner(t(s.goal.hit?'banner.goal':'banner.end'),4000)}
+  if(sirenOn&&s.phase==='play'&&!final){hush();sirenOn=false}
   if(lastCue!==null&&!quiet)s.cues.filter(c=>c.id>lastCue).forEach(c=>say(c.files,c.important));
   lastCue=Math.max(lastCue||0,top);
   const tick=s.left!==lastLeft;
