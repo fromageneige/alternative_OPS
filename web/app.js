@@ -14,9 +14,9 @@ const radioText=p=>p.rssi==null?'':' \u00b7 '+t('signal.line',{level:t('signal.'
 const battLine=p=>el('div','batt'+(p.batt_pct!=null&&p.batt_pct<25||signal(p.rssi)==='weak'?' low':''),battText(p)+radioText(p));
 function card(q,zoom){
   // hors partie, la carte montre ce que le joueur aura au prochain depart
-  const p=['idle','setup','countdown','over'].includes(phase)?{...q,hp:q.hp_max,ammo:q.mag,deaths:0,out:false,disabled:false}:q;
-  const c=el('div','card'+(p.out||p.disabled?' ko':'')+(p.out?' out':''));c.style.setProperty('--c',COL[p.team]);
-  c.dataset.ko=t(p.out?'card.out':'card.eliminated');
+  const p=['idle','setup','countdown','over'].includes(phase)?{...q,hp:q.hp_max,ammo:q.mag,deaths:0,out:false,disabled:false,removed:false}:q;
+  const c=el('div','card'+(p.out||p.disabled||p.removed?' ko':'')+(p.out||p.removed?' out':''));c.style.setProperty('--c',COL[p.team]);
+  c.dataset.ko=t(p.removed?'card.removed':p.out?'card.out':'card.eliminated');
   if(p.address in lastHp&&p.hp<lastHp[p.address].hp)lastHp[p.address].t=Date.now();
   lastHp[p.address]={hp:p.hp,t:lastHp[p.address]?.t||0};
   if(Date.now()-lastHp[p.address].t<450)c.classList.add('flash');
@@ -58,10 +58,10 @@ function fitCards(n){
   const z=Math.max(.6,Math.min(1,(height-top-16)/g.offsetHeight));
   if(z<1)g.style.zoom=z}
 addEventListener('resize',()=>fitCards($('#cards').querySelectorAll('.card').length));
-let setupKey='';
-function setup(players,locked){
+let setupKey='',removing={};
+function setup(players,locked,live){
   $('#locked').hidden=!locked;
-  const key=LANG+locked+players.map(p=>[p.address,p.custom_name,p.team,p.hp_start,p.lives_max,p.damage,p.respawn,p.ammo_max,p.reload,p.avatar,p.batt,p.batt_pct,signal(p.rssi),p.model,avatars.length]).join();
+  const key=LANG+locked+live+players.map(p=>[p.in_match,p.removed,p.address,p.custom_name,p.team,p.hp_start,p.lives_max,p.damage,p.respawn,p.ammo_max,p.reload,p.avatar,p.batt,p.batt_pct,signal(p.rssi),p.model,avatars.length]).join();
   if(key===setupKey||(!locked&&$('#setup').contains(document.activeElement)))return; setupKey=key;
   $('#setup').replaceChildren(...players.map(p=>{
     const c=el('div','card panel');c.style.setProperty('--c',COL[p.team]);c.append(el('div','tag',t('setup.blaster',{address:p.address})));
@@ -87,6 +87,12 @@ function setup(players,locked){
     const all=el('button','',t('setup.copy_all'));all.style.marginTop='12px';
     all.onclick=()=>{setupKey='';setTimeout(()=>send({action:'copy',address:p.address}),300)};c.append(all);
     if(locked)c.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
+    // seule action possible pendant la partie : retirer le joueur, en deux appuis
+    if(live&&p.removed)c.append(el('p','hint',t('setup.removed')));
+    else if(live&&p.in_match){const armed=()=>Date.now()-removing[p.address]<3000,label=()=>t(armed()?'btn.confirm':'setup.remove');
+      const out=el('button','remove',label());out.style.cssText='display:block;width:100%;margin-top:12px';
+      out.onclick=()=>{if(armed()){delete removing[p.address];send({action:'remove',address:p.address});return}
+        removing[p.address]=Date.now();out.textContent=label();setTimeout(()=>out.textContent=label(),3100)};c.append(out)}
     return c}))}
 
 // ---- fin de partie : un blaster n'a pas rendu son etat, on demande de le reconnecter
@@ -158,7 +164,7 @@ async function tick(){
     $('#rows').replaceChildren(...rank.map((p,i)=>{const tr=el('tr');
       [i+1,p.name,p.kills,p.deaths,p.hits_given,p.hits_taken,p.shots,p.shots?Math.min(100,Math.round(100*p.hits_given/p.shots))+' %':'-']
         .forEach(v=>tr.append(el('td','',v)));tr.children[1].style.color=COL[p.team];return tr}));
-    setup(s.players,busy);
+    setup(s.players,busy,['play','pause','resume'].includes(s.phase));
     director(s);
     result=s.result;$('#again').hidden=!result;
     if(!result){$('#end').hidden=true;shown=0}

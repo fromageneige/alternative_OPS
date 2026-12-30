@@ -158,7 +158,7 @@ function director(s){
   else if(!focus&&P.auto&&now>nextAuto&&now>=freeAt){
     const lastLife=p=>p.lives_max&&p.lives_max-p.deaths===1,low=p=>p.hp!=null&&p.hp_max&&p.hp/p.hp_max<=.4,hot=p=>now-mem[p.address].active<5000;
     const score=p=>(now-(seenAt[p.address]||now-60000))/1000+(low(p)?15:0)+(lastLife(p)?15:0)+(hot(p)?10:0);
-    const p=ps.filter(p=>!p.out&&p.connected).sort((a,b)=>score(b)-score(a))[0];
+    const p=ps.filter(p=>!p.out&&!p.removed&&p.connected).sort((a,b)=>score(b)-score(a))[0];
     if(p)focus={addr:p.address,prio:0,start:now,until:now+6000,why:t('zoom.why.'+(lastLife(p)?'last_life':low(p)?'struggling':hot(p)?'action':'field'))}}
   const p=focus&&ps.find(x=>x.address===focus.addr),box=$('#focus');
   if(!p){box.hidden=true;return}

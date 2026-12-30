@@ -314,7 +314,7 @@ class GameBench(ble.Bench):
     def _on_rx(self, link, d: bytes) -> None:
         super()._on_rx(link, d)
         d = bytes(d)
-        if not d or not self.running() or time.time() < self.round["start"]:
+        if not d or not self.running() or time.time() < self.round["start"] or link not in self.round["links"]:
             return
         if self.round.get("paused"):
             self.paused_rx(link, d)
@@ -322,7 +322,7 @@ class GameBench(ble.Bench):
         p, op = self.player(link), d[0]
         if op == 0x30 and len(d) >= 4:
             team, slot, dmg = d[1], d[2], d[3]
-            shooter = next((lk for lk in self.blasters() if lk.slot == slot and lk is not link), None)
+            shooter = next((lk for lk in self.round["links"] if lk.slot == slot and lk is not link), None)
             heal = team == link.team and link.team != FFA
             if len(d) >= 5:
                 p.hp = d[4]
@@ -564,6 +564,41 @@ class GameBench(ble.Bench):
         if len(sides) >= 2 and len(alive) <= 1:
             rnd["over"] = True
             self.spawn(self.end_early(rnd, "event.last_side"))
+
+    # ---- retrait d'un joueur en pleine partie
+    async def remove_player(self, link) -> None:
+        """Sort un joueur de la manche : son blaster est arrete et il n'apparait pas au palmares.
+        Les points deja marques par son equipe restent. Il rejoue a la partie suivante."""
+        rnd = self.round
+        if not self.running() or time.time() < rnd["start"] or link not in rnd["links"]:
+            return
+        rnd["links"].remove(link)          # sur place : la surveillance de la manche suit la meme liste
+        rnd.setdefault("removed", set()).add(link.address)
+        rnd["score"].pop(link.address, None)
+        self.to_rearm.discard(link.address)
+        for lk in rnd["links"]:
+            if self.player(lk).last_hitter == link.address:
+                self.player(lk).last_hitter = None
+        self.event("event.removed", name=self.name(self.player(link)))
+        self.spawn(self.release_removed(link, rnd))
+        if self.alone(rnd["links"]):
+            rnd["over"] = True
+            await self.end_early(rnd, "event.last_side")
+        else:
+            self.check_last_standing()
+
+    async def release_removed(self, link, rnd: dict) -> None:
+        """Fin de manche pour ce seul blaster : 42, 47 puis 59."""
+        try:
+            await self.send(link, b"\x42", "player removed: end (42)")
+            await self.request(link, b"\x47", lambda d: d[:1] == b"\x47" and len(d) >= 3,
+                               timeout=3.0, why="shots (47)")
+            await asyncio.sleep(ble.OFFICIAL_DISENGAGE_DELAY)
+            if self.round is rnd:          # pas si une nouvelle partie a deja commence
+                await self.send(link, ble.p_simple(0x59), "leave base mode (59)")
+                link.expected_drop = True
+        except Exception as exc:  # noqa: BLE001
+            self.log("WARN", f"Remove: {exc!r}", link)   # hors de portee : rien de plus a faire
 
     # ---- releve final : avant le palmares, chaque blaster doit avoir rendu son etat
     async def final_state(self, link, rnd: dict, state: dict) -> bool:
@@ -917,6 +952,8 @@ class GameBench(ble.Bench):
             self.round["end"] = min(self.round["end"], time.time())
             self.round["paused"] = None
             await self.finish(self.blasters())
+        elif action == "remove" and c.get("address") in self.links:
+            await self.remove_player(self.links[c["address"]])
         elif action == "skip_sync":
             if self.sync:
                 self.sync["skip"].set()
@@ -988,6 +1025,8 @@ class GameBench(ble.Bench):
             "ammo": p.ammo, "mag": self.mag(lk), "deaths": p.deaths, "kills": p.kills,
             "hits_taken": p.hits_taken, "hits_given": p.hits_given, "shots": p.shots, "points": p.points,
             "disabled": p.disabled, "out": p.out, "avatar": self.avatar_of(lk),
+            "in_match": bool(self.round and lk in self.round["links"]),
+            "removed": bool(self.round and lk.address in self.round.get("removed", ())),
             "hit_by": p.last_hitter, "last_target": p.last_target,
             "down_for": round(now - p.down_at, 1) if p.disabled and p.down_at else 0,
             "batt": batt, "batt_pct": pct, "model": p.model, "rssi": lk.rssi}

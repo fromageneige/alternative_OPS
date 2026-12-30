@@ -13,6 +13,8 @@
 
 ### Added
 
+- A player can be removed during a match (Players tab): their blaster is stopped and they are left off
+  the victory screen. They are back for the next match.
 - At the end of a match, if a blaster is not in sync, the screen and the announcer ask that player to
   reconnect. The victory screen follows as soon as the blaster answers, after 60 seconds, or when you
   press "Show results now".
