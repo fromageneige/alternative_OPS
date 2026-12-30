@@ -578,6 +578,8 @@ class GameBench(ble.Bench):
             try:
                 await self.ask_battery(links)        # avant que les blasters ne se deconnectent
                 await asyncio.sleep(0.4)
+                if self.round:
+                    self.make_result(self.round)     # sans attendre un blaster hors de portee
                 return await super().finish(links, slots, release)
             finally:
                 if self.round:
@@ -729,20 +731,23 @@ class GameBench(ble.Bench):
         o = self.opts
         await self.start_scan()
         # apres une fin de manche le blaster se deconnecte : on attend qu'il se re-annonce
-        limit = time.time() + 15
+        limit = time.time() + 8
         while time.time() < limit and any(not lk.connected and time.time() - lk.adv_seen > 3 for lk in links):
             await asyncio.sleep(0.3)
-        await asyncio.gather(*(self.connect(lk.address) for lk in links), return_exceptions=True)
-        for lk in links:
+        # un blaster qui ne s'annonce plus (eteint, hors de portee) n'a droit qu'a un essai
+        await asyncio.gather(*(self.connect(lk.address, tries=3 if time.time() - lk.adv_seen < 5 else 1)
+                               for lk in links), return_exceptions=True)
+        present = [lk for lk in links if lk.connected]
+        for lk in present:
             try:
                 await self.apply_attrs(lk)
             except Exception as exc:  # noqa: BLE001
                 self.log("WARN", f"Settings: {exc!r}", lk)
-        if self.alone([lk for lk in links if lk.connected]):
+        if self.alone(present):
             self.tell("msg.no_opponent")
             return
         previous = self.round
-        await self.start_round(links, ble.Params(duration=o["duration"], pre_delay=o["pre_delay"],
+        await self.start_round(present, ble.Params(duration=o["duration"], pre_delay=o["pre_delay"],
                                                  volume=o["volume"], cd_max=o["cd_max"], cd_inc=o["cd_inc"]))
         if self.round is previous:
             self.tell("msg.launch_failed")
@@ -795,7 +800,8 @@ class GameBench(ble.Bench):
         action = c.get("action")
         self.message = None
         # changer un joueur en pleine manche fausserait les scores et les reglages deja envoyes
-        if action in ("player", "copy") and (self.running() or self.starting or self.ending):
+        closing = self.ending and not (self.round and self.round.get("result"))
+        if action in ("player", "copy") and (self.running() or self.starting or closing):
             self.tell("setup.locked")
             return
         if action == "scan":
@@ -811,11 +817,10 @@ class GameBench(ble.Bench):
                 await self.start_game()
             finally:
                 self.starting = False
-        elif action == "stop" and not self.ending:
+        elif action == "stop" and not self.ending and self.round and self.round.get("running"):
             self.event("event.stopped")
-            if self.round:
-                self.round["end"] = min(self.round["end"], time.time())
-                self.round["paused"] = None
+            self.round["end"] = min(self.round["end"], time.time())
+            self.round["paused"] = None
             await self.finish(self.blasters())
         elif action == "pause":
             await self.pause()
@@ -904,7 +909,7 @@ class GameBench(ble.Bench):
                 phase, left = "over", 0
         if self.starting:
             phase = "setup"
-        elif self.ending:
+        elif self.ending and not (rnd and rnd.get("result")):
             phase = "closing"
         return phase, int(left + 0.99)
 

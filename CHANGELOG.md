@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- The screen could stay on 0:00 for up to two minutes at the end of a match: the victory screen now
+  appears right away, even if a blaster is out of reach.
+- Starting a match with a missing blaster took up to two minutes.
+- Pressing Stop after a match no longer starts the closing sequence again (the button is now greyed
+  out when no match is running).
 - Player settings (name, team, avatar, health and so on) are now locked while a match is running:
   changing them mid-match caused problems.
 

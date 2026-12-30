@@ -491,14 +491,16 @@ class Bench:
         result: dict[str, dict] = {}
         for lk in links:
             result[lk.address] = {"stats": False, "released": False, "free": False}
+        unreachable: set[str] = set()       # pas la peine d'insister : la partie suivante le reconnectera
         for attempt in (1, 2, 3):
-            pending = [lk for lk in links if not result[lk.address]["stats"]]
+            pending = [lk for lk in links if not result[lk.address]["stats"] and lk.address not in unreachable]
             if not pending:
                 break
             self.log("INFO", f"Collecting statistics, attempt {attempt}/3")
             async def collect(lk: Link) -> None:
-                if not await self.ensure_connected(lk, timeout=25.0):
+                if not await self.ensure_connected(lk, timeout=10.0):
                     self.log("WARN", "Cannot (re)connect", lk)
+                    unreachable.add(lk.address)
                     return
                 try:
                     await self.send(lk, p_simple(0x42), "end of round (42)")
@@ -534,7 +536,7 @@ class Bench:
                 result[lk.address]["free"] = await self.wait_free(lk, 10.0)
                 self.log("INFO", "Free (normal advertising)" if result[lk.address]["free"]
                          else f"Not free: {adv_state_text(lk.adv_state)}", lk)
-            await asyncio.gather(*(rel(lk) for lk in links))
+            await asyncio.gather(*(rel(lk) for lk in links if lk.address not in unreachable))
         return result
 
     # ---- deblocage
